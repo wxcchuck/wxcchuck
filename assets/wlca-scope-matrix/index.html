@@ -307,8 +307,8 @@ body.flags .glance td.out::after{
     <p>The at-a-glance comparison follows a Buro Happold summary of BREEAM NC v7, LETI/RIBA (2021), UK NZCBS,
       GLA (2022) and other local planning authorities. Module definitions, element categories and reference study
       periods are from <em>Whole life carbon assessment for the built environment</em>, RICS professional standard,
-      2nd edition. Divergence marking is an editorial judgement, not a ranking &mdash; see the notes below the
-      diagram.</p>
+      2nd edition. BREEAM's study period is corrected to 60 years against BREEAM's own knowledge base. Divergence
+      marking is an editorial judgement, not a ranking &mdash; see the notes below the diagram.</p>
   </footer>
 
 </main>
@@ -350,8 +350,8 @@ const GLANCE_ROWS = [
     {v:"4 typologies"},
     {v:"Varies", varies:true}]},
   {dim:"Study period", cells:[
-    {v:"50 years", out:true},
-    {v:"60 years"}, {v:"60 years"}, {v:"60 years"}, {v:"Typically 60 years", varies:true}]}
+    {v:"60 years"}, {v:"60 years"}, {v:"60 years"}, {v:"60 years"},
+    {v:"Typically 60 years", varies:true}]}
 ];
 
 /* ------------------------------------------------------------- frameworks */
@@ -371,12 +371,12 @@ const frameworks = [
     id:"breeam", title:"BREEAM UK New Construction v7",
     status:"Voluntary certification scheme", group:"voluntary", cat:"var(--limit)",
     ricsEd:"2nd edition (approximately)", indicators:"Carbon plus other environmental impact indicators",
-    typologies:"8 typologies", rsp:"50 years",
+    typologies:"8 typologies", rsp:"60 years",
     target:"Credit-based. Mat 01 rewards building life cycle assessment and improvement against a reference case rather than setting one fixed carbon limit.",
     modules:"A–C excluding B6 and B7 for the LCA-scored scope; operational energy is credited separately under the energy section.",
     elements:"Full fit-out, including PV and external works — the widest element scope of the five compared here.",
     matrix:{a15:["report","Assessed within A–C"],b15:["report","Assessed within A–C"],b6:["separate","Energy credits, separate"],b7:["separate","Water credits, separate"],c14:["report","Assessed within A–C"],d:["separate","Reported separately"],b8:["none","Not in LCA scope"],ffe:["report","Full fit-out included"],external:["report","Included, with PV"]},
-    chips:["A–C exc. B6/B7","Full fit-out","PV included","External works","50-yr period"]
+    chips:["A–C exc. B6/B7","Full fit-out","PV included","External works","60-yr period"]
   },
   {
     id:"leti", title:"LETI Climate Emergency Design Guide / target alignment",
@@ -514,7 +514,7 @@ const frameworks = [
 ];
 
 const TRAPS = [
-  {t:"Study periods do not match", p:"RICS fixes the reference study period at 60 years for buildings. BREEAM's LCA runs over 50. A B-module total computed over 50 years is not comparable with one over 60, and the gap widens with every replacement cycle you cross."},
+  {t:"The study period is the one thing that lines up", p:"All four named frameworks run over 60 years, matching the RICS reference study period for buildings — BREEAM's own guidance asks for year 0 and year 60 results. Circulated comparison tables have put BREEAM at 50. Inherited summaries are where most scope myths start: check the primary document before you quote a number, including the ones in this table."},
   {t:"A1–A5 is not A–C", p:"UK NZCBS limits upfront carbon on A1–A5. BREEAM scores A–C excluding B6 and B7. LETI/RIBA and GLA ask for both. Normalise the module scope before comparing any two numbers."},
   {t:"Two live RICS editions", p:"LETI/RIBA and GLA sit on the 1st edition; UK NZCBS and BREEAM on the 2nd. The 2nd edition changed module structure, mandatory reporting and scenario rules, so identical-looking scopes can still be calculated differently."},
   {t:"Only BREEAM counts more than carbon", p:"Every other framework here is carbon-only. BREEAM assesses carbon alongside other environmental impact indicators, so a BREEAM LCA is doing a different job from a WLCA even where the modules coincide."},
