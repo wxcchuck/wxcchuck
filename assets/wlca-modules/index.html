@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>WLCA Modules & the Plan of Work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root{
+  --paper:#E3DED3;
+  --surface:#EFEAE0;
+  --surface-2:#E8E1D4;
+  --ink:#2E2A22;
+  --ink-2:#4A4030;
+  --muted:#7A6E5C;
+  --line:rgba(46,42,34,.20);
+  --line-soft:rgba(46,42,34,.11);
+  --rule:rgba(46,42,34,.34);
+  --on-accent:#F7F3EA;
+  --shadow:none;
+
+  --a0:#4E6D80;
+  --product:#B23A28;
+  --construction:#8A6236;
+  --inuse:#6A6A22;
+  --operational:#A05C08;
+  --user:#5F7684;
+  --eol:#8A2F4A;
+  --beyond:#3F6B4A;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  font-size:15px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+
+.wrap{max-width:none;margin:0;padding:6px 0 10px;display:flex;flex-direction:column;gap:30px}
+
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+
+.eyebrow{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+  margin:0 0 10px;
+}
+
+h1{
+  font-family:"Space Grotesk","Helvetica Neue",Arial,sans-serif;
+  font-weight:700;font-size:clamp(30px,3.4vw,50px);line-height:1.02;letter-spacing:-.025em;
+  margin:0;max-width:20ch;text-wrap:balance;
+}
+
+.standfirst{margin:16px 0 0;max-width:66ch;color:var(--ink-2);font-size:16.5px}
+
+h2{
+  font-family:"Space Grotesk",Arial,sans-serif;
+  font-weight:700;font-size:25px;letter-spacing:-.015em;margin:0;text-wrap:balance;
+}
+
+.section-head{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;margin-bottom:18px}
+.section-head p{margin:0;color:var(--muted);font-size:14.5px;max-width:70ch}
+
+/* ---------- scope filter ---------- */
+.scopes{display:flex;flex-wrap:wrap;gap:8px;margin:0;align-items:center}
+.scopes .label{
+  font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted);margin-right:4px;
+}
+.scope-btn{
+  font:inherit;font-size:13px;font-weight:500;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink-2);
+  border-radius:6px;padding:6px 11px;cursor:pointer;
+  display:inline-flex;align-items:baseline;gap:8px;
+  transition:background .15s ease,border-color .15s ease,color .15s ease;
+}
+.scope-btn .rng{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted)}
+.scope-btn:hover{border-color:var(--rule)}
+.scope-btn.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.scope-btn.on .rng{color:var(--paper);opacity:.7}
+.scope-btn:focus-visible{outline:2px solid var(--product);outline-offset:2px}
+
+/* ---------- panel shell ---------- */
+.board{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:22px 22px 26px;
+  box-shadow:var(--shadow);
+}
+.scroll{overflow-x:auto;padding-bottom:6px}
+
+/* ---------- flow diagram ---------- */
+.flow{display:grid;grid-template-columns:1.9fr repeat(28,1fr);gap:0 4px;min-width:1400px}
+
+.grp-label{
+  grid-row:1;
+  display:flex;flex-direction:column;gap:1px;
+  padding:0 6px 6px 0;margin-bottom:8px;
+  border-bottom:2px solid var(--accent);
+  overflow:hidden;
+}
+.grp-label b{
+  font-family:"Space Grotesk",Arial,sans-serif;font-weight:700;
+  font-size:12.5px;letter-spacing:-.01em;color:var(--ink);
+  line-height:1.15;hyphens:auto;overflow-wrap:anywhere;
+}
+.grp-label span{font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--muted);white-space:nowrap}
+
+.mod{
+  grid-row:2;
+  border:1px solid var(--line);
+  border-top:3px solid var(--accent);
+  border-radius:5px;
+  background:var(--surface-2);
+  padding:9px 6px 10px;
+  min-height:176px;
+  overflow:hidden;
+  display:flex;flex-direction:column;gap:8px;align-items:flex-start;
+  cursor:pointer;text-align:left;
+  font:inherit;color:var(--ink);
+  transition:transform .13s ease,box-shadow .13s ease,opacity .18s ease;
+}
+.mod .code{
+  font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;
+  color:var(--accent);letter-spacing:-.01em;
+}
+.mod .nm{
+  font-size:10.5px;line-height:1;color:var(--ink-2);
+  writing-mode:vertical-rl;transform:rotate(180deg);
+  white-space:nowrap;margin-top:auto;letter-spacing:.01em;
+}
+.mod:hover,.mod.sel{transform:translateY(-2px);box-shadow:0 4px 12px rgba(23,26,22,.14);border-color:var(--accent)}
+.mod.sel{background:color-mix(in srgb,var(--accent) 12%,var(--surface))}
+.mod:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.mod.dim{opacity:.22}
+
+.brk{
+  height:26px;margin-top:6px;
+  border-radius:4px;
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden;
+  background:color-mix(in srgb,var(--accent) 16%,var(--surface));
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 45%,transparent);
+  color:var(--ink);
+  transition:opacity .18s ease;
+}
+.brk .rng{font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--muted);font-weight:500}
+.brk.dim{opacity:.2}
+.brk.joiner{
+  background:none;box-shadow:none;
+  border-top:1px dashed var(--rule);border-radius:0;height:0;
+  margin-top:19px;
+}
+
+.boundary{
+  grid-row:2 / 6;
+  border-left:2px dashed var(--rule);
+  margin:0 2px;
+}
+.boundary-note{
+  grid-row:9;
+  font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--muted);
+  padding-top:10px;text-align:right;
+}
+
+/* ---------- RIBA band ---------- */
+.riba-cap{
+  grid-row:6;grid-column:1 / -1;
+  font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);padding:22px 0 7px;
+}
+.seg{
+  grid-row:7;height:38px;
+  background:var(--surface-2);
+  box-shadow:inset 0 0 0 1px var(--line);
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  overflow:hidden;white-space:nowrap;padding:0 6px 0 18px;
+  clip-path:polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%, 14px 50%);
+}
+.seg.first{padding-left:10px;clip-path:polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%)}
+.seg b{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;color:var(--ink)}
+.seg span{font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis}
+
+.gapzone{
+  grid-row:7;height:38px;margin-left:8px;
+  border:1px dashed var(--eol);border-radius:4px;
+  background:repeating-linear-gradient(135deg,
+    color-mix(in srgb,var(--eol) 9%,transparent) 0 6px, transparent 6px 12px);
+  display:flex;align-items:center;justify-content:center;padding:0 8px;
+  font-size:11px;color:var(--eol);text-align:center;line-height:1.15;font-weight:600;
+}
+
+.loop{
+  grid-row:8;grid-column:2 / 30;
+  height:20px;margin-top:10px;position:relative;
+  border-top:1px dashed var(--rule);
+}
+.loop::before{
+  content:"";position:absolute;left:-1px;top:-1px;width:1px;height:14px;
+  border-left:1px dashed var(--rule);
+}
+.loop::after{
+  content:"";position:absolute;left:-4.5px;top:-8px;
+  border-left:4.5px solid transparent;border-right:4.5px solid transparent;
+  border-bottom:7px solid var(--rule);
+}
+.loop span{
+  position:absolute;left:14px;top:4px;
+  font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--muted);
+}
+
+/* ---------- influence chart + matrix ---------- */
+.grid-scroll{overflow-x:auto}
+.curve-wrap{margin-left:276px}
+#curve{display:block;width:100%;height:auto}
+.matrix{min-width:1080px}
+
+.mx-row{display:grid;grid-template-columns:270px repeat(8,minmax(88px,1fr));gap:0 6px;align-items:stretch}
+
+.mx-head{
+  padding:8px 6px 10px;
+  border-bottom:1px solid var(--line);
+  display:flex;flex-direction:column;gap:3px;justify-content:flex-end;
+}
+.mx-head .n{font-family:"IBM Plex Mono",monospace;font-size:17px;font-weight:600;line-height:1}
+.mx-head .t{font-size:11.5px;line-height:1.2;color:var(--ink-2)}
+.mx-head.eol .n{font-size:13px;color:var(--muted)}
+
+.phase-row{margin-bottom:2px}
+.phase{
+  font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;
+  background:var(--surface-2);border:1px solid var(--line-soft);border-radius:4px;
+  padding:5px 7px;color:var(--muted);text-align:center;
+  display:flex;align-items:center;justify-content:center;line-height:1.15;
+}
+.phase.key{color:var(--ink);background:color-mix(in srgb,var(--product) 12%,var(--surface));border-color:color-mix(in srgb,var(--product) 35%,transparent)}
+
+.rowlabel{
+  display:flex;align-items:center;gap:9px;
+  padding:5px 8px 5px 0;
+  border-bottom:1px solid var(--line-soft);
+  cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;
+  font:inherit;color:var(--ink);text-align:left;width:100%;
+  transition:opacity .18s ease;
+}
+.rowlabel .code{
+  font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;color:var(--accent);
+  min-width:38px;flex:0 0 auto;
+}
+.rowlabel .nm{font-size:12.5px;color:var(--ink-2);line-height:1.2}
+.rowlabel:hover .nm,.rowlabel.sel .nm{color:var(--ink)}
+.rowlabel.sel{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.rowlabel.dim{opacity:.25}
+.rowlabel:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+
+.cellwrap{
+  border-bottom:1px solid var(--line-soft);
+  display:flex;align-items:center;justify-content:center;
+  padding:4px 0;
+  transition:opacity .18s ease;
+}
+.cellwrap.dim{opacity:.25}
+.cell{
+  width:100%;max-width:64px;height:19px;border-radius:3px;
+  background:color-mix(in srgb,var(--accent) calc(var(--lv) * 1%),transparent);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 40%,transparent);
+}
+.cell.lv0{background:none;box-shadow:inset 0 0 0 1px var(--line-soft)}
+.cell.lv0::after{content:"";display:block;height:100%;border-top:1px dashed var(--line);margin-top:9px}
+
+.stripe{
+  grid-column:1 / -1;
+  font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent);padding:14px 0 5px;font-weight:500;
+}
+
+.mx-legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px;align-items:center}
+.mx-legend .item{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-2)}
+.mx-legend .sw{width:34px;height:15px;border-radius:3px;background:color-mix(in srgb,var(--ink) calc(var(--lv) * 1%),transparent);box-shadow:inset 0 0 0 1px var(--line)}
+
+/* ---------- detail ---------- */
+.detail{
+  border:1px solid var(--line);border-radius:10px;background:var(--surface);
+  padding:22px 24px;box-shadow:var(--shadow);
+  border-top:3px solid var(--accent,var(--rule));
+}
+.detail h3{
+  font-family:"Space Grotesk",Arial,sans-serif;font-weight:700;
+  font-size:22px;margin:6px 0 0;letter-spacing:-.015em;
+}
+.detail .code-lg{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;color:var(--accent)}
+.detail p{margin:12px 0 0;color:var(--ink-2);max-width:78ch}
+.detail dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0 0}
+.detail dt{
+  font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:3px;
+}
+.detail dd{margin:0;font-size:13.5px;color:var(--ink-2)}
+.detail .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tag{
+  font-family:"IBM Plex Mono",monospace;font-size:10.5px;
+  border:1px solid var(--line);border-radius:99px;padding:3px 9px;color:var(--muted);
+}
+
+.foot{
+  border-top:1px solid var(--line);padding-top:18px;
+  font-size:13px;color:var(--muted);max-width:88ch;
+}
+.foot p{margin:0 0 8px}
+.foot strong{color:var(--ink-2);font-weight:600}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{body{background:#fff}.wrap{padding:0;max-width:none}.scopes{display:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header>
+    <div class="scopes" id="scopes">
+      <span class="label">Highlight scope</span>
+    </div>
+  </header>
+
+  <section>
+    <div class="section-head">
+      <h2>The system boundary against the Plan of Work</h2>
+      <p>Modules across the top, reporting scopes beneath them, and the RIBA stages aligned underneath &mdash; each
+        stage sitting under the modules whose activities it describes. Click any module for its definition.</p>
+    </div>
+    <div class="board">
+      <div class="scroll">
+        <div class="flow" id="flow"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>When each module firms up</h2>
+      <p>The other relationship, and the one that makes the gap awkward. Above, a stage <em>describes</em> a module's
+        activity. Here, a stage is a point at which you have to <em>answer for</em> every module &mdash; C and D
+        included, long before any stage describes them. Shading is how firm that answer can be.</p>
+    </div>
+    <div class="board">
+      <div class="grid-scroll">
+        <div class="matrix">
+          <div class="curve-wrap"><svg id="curve" viewBox="0 0 1000 132" aria-hidden="true"></svg></div>
+          <div class="mx-row phase-row" id="phaseRow"></div>
+          <div class="mx-row" id="headRow"></div>
+          <div id="mxBody"></div>
+        </div>
+      </div>
+      <div class="mx-legend" id="mxLegend"></div>
+    </div>
+  </section>
+
+  <section class="detail" id="detail">
+    <span class="code-lg">Select a module</span>
+    <h3>Nothing selected yet</h3>
+    <p>Pick a module from the boundary diagram or the matrix. You'll get the RICS definition, what sits inside it,
+      and how the data behind it typically changes as a project moves through the Plan of Work.</p>
+  </section>
+
+  <footer class="foot">
+    <p>Module definitions, scope boundaries and the project-phase mapping follow <em>Whole life carbon assessment
+      for the built environment</em>, RICS professional standard, 2nd edition &mdash; sections 2.1&ndash;2.2, 5.1&ndash;5.5
+      and Tables 1, 7 and 8. Module structure derives from BS EN 15978 and BS EN 17472. The four-level maturity
+      shading is an interpretation, not a table in the standard.</p>
+  </footer>
+
+</main>
+
+<script>
+/* ------------------------------------------------------------------ data */
+const GROUPS = [
+  {key:"a0",           name:"Pre-construction", range:"A0",      accent:"var(--a0)",          cols:[1,1]},
+  {key:"product",      name:"Product",          range:"A1–A3", accent:"var(--product)",   cols:[2,4]},
+  {key:"construction", name:"Construction",     range:"A4–A5", accent:"var(--construction)", cols:[5,9]},
+  {key:"inuse",        name:"In-use",           range:"B1–B5", accent:"var(--inuse)",     cols:[10,16]},
+  {key:"operational",  name:"Operational",      range:"B6–B7", accent:"var(--operational)", cols:[17,20]},
+  {key:"user",         name:"User carbon",      range:"B8",      accent:"var(--user)",        cols:[21,23]},
+  {key:"eol",          name:"End of life",      range:"C1–C4", accent:"var(--eol)",       cols:[24,27]},
+  {key:"beyond",       name:"Beyond boundary",  range:"D1–D2", accent:"var(--beyond)",    cols:[28,29]}
+];
+
+const SCOPES = [
+  {key:"upfront",   label:"Upfront carbon",   range:"A0–A5",              accent:"var(--product)",     spans:[[1,9]],           mods:m=>/^A/.test(m.code)},
+  {key:"embodied",  label:"Embodied carbon",  range:"A–C excl. B6–B8", accent:"var(--construction)", spans:[[1,16],[24,27]], mods:m=>/^A/.test(m.code)||/^B[1-5]/.test(m.code)||/^C/.test(m.code)},
+  {key:"operational",label:"Operational carbon",range:"B6–B7",            accent:"var(--operational)", spans:[[17,20]],        mods:m=>/^B[67]/.test(m.code)},
+  {key:"user",      label:"User carbon",      range:"B8",                   accent:"var(--user)",        spans:[[21,23]],        mods:m=>/^B8/.test(m.code)},
+  {key:"wlc",       label:"Whole life carbon",range:"A–C",               accent:"var(--ink)",         spans:[[1,27]],         mods:m=>!/^D/.test(m.code)}
+];
+
+/* maturity levels per RIBA column: 0-1, 2, 3, 4, 5, 6, 7, EoL
+   0 not normally quantified · 1 benchmark/default · 2 design forecast · 3 tender & site data · 4 measured */
+const M = [
+  {code:"A0", short:"Non-physical processes", name:"Non-physical pre-construction", group:"a0", col:1, lv:[1,1,1,2,2,3,3,3],
+   def:"Non-physical processes before construction: preliminary studies, impact and risk assessments, stakeholder engagement, design and technical studies, product and material tests, site surveys, and acquisition of land.",
+   covers:"Transport and operation of any equipment required, and materials used on or off site for those activities — excluding the embodied carbon of testing equipment and vehicles.",
+   data:"Generally assumed negligible for buildings. Becomes material for large infrastructure, masterplans, difficult ground conditions, or where the team sets up a project office or flies to site — in which case keep records of trips, travel, materials and plant from the start.",
+   tags:["Often assumed zero for buildings"]},
+
+  {code:"A1", short:"Raw material supply", name:"Raw material supply", group:"product", col:2, lv:[1,1,2,2,3,4,4,4],
+   def:"Extraction and supply of the raw materials that go into construction products, including components and MEP.",
+   covers:"Cradle-to-gate stage, reported together with A2 and A3 in almost all published data.",
+   data:"Early design: generic carbon factors and national datasets. Technical design onwards: collective or product-specific EPDs where products are specified. Post-completion: EPDs for the actual products used.",
+   tags:["Cradle to gate","Usually reported as A1–A3"]},
+  {code:"A2", short:"Transport to factory", name:"Transport to factory", group:"product", col:3, lv:[1,1,2,2,3,4,4,4],
+   def:"Transport of raw materials to the place of manufacture.",
+   covers:"Included within the cradle-to-gate boundary of an EPD.",
+   data:"Comes bundled inside A1–A3 data. Rarely separable unless the EPD reports modules individually.",
+   tags:["Cradle to gate"]},
+  {code:"A3", short:"Manufacturing", name:"Manufacturing", group:"product", col:4, lv:[1,1,2,2,3,4,4,4],
+   def:"Manufacturing processes that turn raw materials into construction products.",
+   covers:"Factory energy, process emissions and manufacturing waste.",
+   data:"For MEP with no EPD, build a generic datapoint using the CIBSE TM65 method — mid-level calculation preferred over basic.",
+   tags:["Cradle to gate","TM65 for MEP"]},
+
+  {code:"A4", short:"Transport to site", name:"Transport to site", group:"construction", col:5, lv:[1,1,1,2,3,4,4,4],
+   def:"Transport of products and components from the factory gate to the site, including any interim stops at storage depots or distribution centres.",
+   covers:"Onward and return journeys where relevant; site-specific by nature.",
+   data:"Early design: default distances by material type with government GHG conversion factors. Construction: actual routes, loads and modes from the contractor.",
+   tags:["Site specific","Scenario based"]},
+  {code:"A5.1", short:"Demolition (enabling)", name:"Pre-construction demolition", group:"construction", col:6, lv:[1,1,1,2,3,4,4,4],
+   def:"Demolition or strip-out works required at the beginning of the project, before the new works start.",
+   covers:"Must be identified separately from C1 — this is demolition to enable the project, not end of life of the asset being assessed.",
+   data:"Early design: assumptions from GIA of demolished assets. Later: contractor programme, plant schedules and waste transfer notes.",
+   tags:["Report separately","Not C1"]},
+  {code:"A5.2", short:"Construction activities", name:"Construction activities", group:"construction", col:7, lv:[1,1,1,2,3,4,4,4],
+   def:"Carbon impacts of on-site construction and installation activities.",
+   covers:"Site energy and fuel, temporary works, plant, site accommodation and commissioning.",
+   data:"Early design: benchmark per m² or per £ of works, which needs a realistic construction period and start date. Construction: metered site energy and fuel deliveries.",
+   tags:["Site specific","Needs programme dates"]},
+  {code:"A5.3", short:"Waste management", name:"Waste and waste management", group:"construction", col:8, lv:[1,1,1,2,3,4,4,4],
+   def:"Material wastage during construction and the processing, transport and disposal of that waste.",
+   covers:"The wasted material carries its own A1–A4 impact as well as the impact of dealing with it.",
+   data:"Early design: default wastage rates by material. Construction: waste transfer records and actual diversion rates.",
+   tags:["Scenario based"]},
+  {code:"A5.4", short:"Worker transport", name:"Worker transport", group:"construction", col:9, lv:[0,0,0,1,2,3,3,3],
+   def:"Transport of construction workers to and from site.",
+   covers:"Optional module under the RICS standard.",
+   data:"Rarely assessed at design stage. Where included, contractor headcount, shift patterns and travel surveys during construction.",
+   tags:["Optional"]},
+
+  {code:"B1.1", short:"Material emissions", name:"Material emissions and removals", group:"inuse", col:10, lv:[1,1,1,2,2,3,3,3],
+   def:"Direct emissions and removals from construction products in use — for example carbonation of concrete, or emission of blowing agents from insulation.",
+   covers:"Reported over the reference study period; carbonation is a removal, not an offset of upfront carbon.",
+   data:"Calculated from exposed surface areas and mix design, so it firms up as the structure and finishes are fixed.",
+   tags:["Over the RSP"]},
+  {code:"B1.2", short:"Fugitive emissions", name:"Fugitive emissions", group:"inuse", col:11, lv:[1,1,1,2,2,3,3,3],
+   def:"Refrigerant leakage from MEP equipment over the in-use stage.",
+   covers:"Charge, leakage rate and end-of-life recovery for each system, using the refrigerant's global warming potential.",
+   data:"Early design: default leakage rates by system type. Handover: actual charge and refrigerant type from commissioning records — often a surprisingly large number.",
+   tags:["High GWP","Commissioning data"]},
+  {code:"B2", short:"Maintenance", name:"Maintenance", group:"inuse", col:12, lv:[1,1,1,2,2,3,3,3],
+   def:"Material-related emissions from maintaining construction products, components and elements over the reference study period.",
+   covers:"Cleaning and planned maintenance activities and the materials they consume.",
+   data:"Scenario based. Early design: generic maintenance assumptions. Later: the planned preventative maintenance schedule.",
+   tags:["Scenario based","From the PPM"]},
+  {code:"B3", short:"Repair", name:"Repair", group:"inuse", col:13, lv:[1,1,1,2,2,3,3,3],
+   def:"Material-related emissions from repairing products, components and elements over the reference study period.",
+   covers:"Reactive rather than planned work; distinguish carefully from B2 and B4.",
+   data:"Scenario based, and the least well evidenced of the B modules. Document every assumption.",
+   tags:["Scenario based"]},
+  {code:"B4.1", short:"Replacement: products", name:"Replacement: products and systems", group:"inuse", col:14, lv:[1,1,1,2,2,3,3,3],
+   def:"Replacement of construction products, components and systems that reach the end of their service life within the reference study period.",
+   covers:"Each replacement carries a full A1–A5 and C1–C4 impact; service lives drive the answer more than carbon factors do.",
+   data:"Early design: standard service life datasets. Later: manufacturer-stated service lives for specified products.",
+   tags:["Service life driven","Scenario based"]},
+  {code:"B4.2", short:"Replacement: industrial", name:"Replacement: industrial systems", group:"inuse", col:15, lv:[0,1,1,2,2,3,3,3],
+   def:"Replacement of industrial systems, where applicable for infrastructure assets.",
+   covers:"Applies to infrastructure rather than most buildings.",
+   data:"Asset-owner maintenance and renewal strategy.",
+   tags:["Infrastructure"]},
+  {code:"B5", short:"Refurbishment", name:"Refurbishment", group:"inuse", col:16, lv:[1,1,1,2,2,3,3,3],
+   def:"Refurbishment or change in performance of the asset — retrofit, extension or major works — planned at the outset to happen after construction completes.",
+   covers:"Light refurbishment might recur every 10 years, major refurbishment every 40. Whenever the B5 scope is refined, update B2–B4 to match.",
+   data:"Scenario based throughout. Keep B5 and B2–B4 consistent: excluding an element from refurbishment changes its maintenance and replacement assumptions too.",
+   tags:["Scenario based","Keep consistent with B2–B4"]},
+
+  {code:"B6", short:"Operational energy", name:"Operational energy", group:"operational", col:17, lv:[1,1,2,2,2,3,4,4],
+   def:"Emissions from all energy consumed by the asset in use, over its life cycle.",
+   covers:"For buildings: heating, hot water, cooling, ventilation, lighting, cooking, equipment and lifts, broken down by fuel type and end use. External works energy is optional.",
+   data:"Predicted by energy modelling until handover — one of two modules usually needing specialist input. Meter readings can start after a month in operation; the assessment that matters is 12 months after completion and full occupation.",
+   tags:["Specialist input","Metered at +12 months"]},
+  {code:"B7.1", short:"Water: integrated", name:"Water: integrated systems", group:"operational", col:18, lv:[1,1,1,2,2,3,4,4],
+   def:"Operational water for systems integrated into the asset — emissions from supply and wastewater treatment.",
+   covers:"Reported with the rest of B7 over the reference study period.",
+   data:"Modelled from fittings and occupancy until as-built; metered thereafter.",
+   tags:["Sub-module of B7"]},
+  {code:"B7.2", short:"Water: other integrated", name:"Water: other integrated systems", group:"operational", col:19, lv:[1,1,1,2,2,3,4,4],
+   def:"Operational water for other integrated systems within the asset.",
+   covers:"Separated so that different system types can be reported distinctly.",
+   data:"As B7.1.",
+   tags:["Sub-module of B7"]},
+  {code:"B7.3", short:"Water: non-integrated", name:"Water: non-integrated systems", group:"operational", col:20, lv:[1,1,1,2,2,3,4,4],
+   def:"Operational water for non-integrated systems — those not built into the asset.",
+   covers:"Kept separate because responsibility usually sits with the occupier.",
+   data:"As B7.1, subject to occupier data being available.",
+   tags:["Sub-module of B7"]},
+
+  {code:"B8.1", short:"User mobility", name:"User mobility and transport", group:"user", col:21, lv:[0,0,1,1,1,1,2,2],
+   def:"Building user mobility and transport not covered in B6 — for example commuting to an office, or vehicles using a road.",
+   covers:"Must be clearly identified as operational carbon or user carbon within the scope.",
+   data:"Optional for buildings and rarely assessed at design stage. Updated after completion if enough occupier data has been collected.",
+   tags:["Optional","Occupier data"]},
+  {code:"B8.2", short:"EV charging on site", name:"EV charging on site", group:"user", col:22, lv:[0,0,1,1,1,1,2,2],
+   def:"Building user charging of electric vehicles on site.",
+   covers:"Separated from B6 because the energy serves user transport rather than the building.",
+   data:"Predicted from charger provision and assumed utilisation; metered later where sub-metering exists.",
+   tags:["Optional"]},
+  {code:"B8.3", short:"Other user activities", name:"Other user activities", group:"user", col:23, lv:[0,0,1,1,1,1,2,2],
+   def:"Other building user activities relating to the building's use, not captured in B1–B7.",
+   covers:"The catch-all sub-module; scope has to be stated explicitly or the number means nothing.",
+   data:"Occupier surveys and operational data post-completion.",
+   tags:["Optional","State the scope"]},
+
+  {code:"C1", short:"Deconstruction", name:"Deconstruction and demolition", group:"eol", col:24, lv:[1,1,1,2,2,2,3,4],
+   def:"Deconstruction or demolition of the asset at the end of its life.",
+   covers:"End of life of the asset being assessed — not the demolition that enables the project, which is A5.1.",
+   data:"Scenario based against the reference study period. Only becomes real at an actual end-of-life or as-deconstructed assessment.",
+   tags:["Scenario based","Not A5.1"]},
+  {code:"C2", short:"Transport", name:"Transport", group:"eol", col:25, lv:[1,1,1,2,2,2,3,4],
+   def:"Transport of demolition materials and waste from site to processing or disposal.",
+   covers:"Uses the same conversion factors as A4.",
+   data:"Default distances at design stage; actual haulage records at end of life.",
+   tags:["Scenario based"]},
+  {code:"C3", short:"Waste processing", name:"Waste processing", group:"eol", col:26, lv:[1,1,1,2,2,2,3,4],
+   def:"Processing of waste for reuse, recycling or recovery.",
+   covers:"Processing up to the point where material reaches end-of-waste status — beyond that, benefits fall into module D.",
+   data:"Scenario based, using current industry recovery rates rather than optimistic future ones.",
+   tags:["Scenario based","End-of-waste point"]},
+  {code:"C4", short:"Disposal", name:"Disposal", group:"eol", col:27, lv:[1,1,1,2,2,2,3,4],
+   def:"Final disposal of waste, typically to landfill or incineration without recovery.",
+   covers:"Includes emissions from the disposal process itself.",
+   data:"Scenario based; sensitive to assumed diversion rates.",
+   tags:["Scenario based"]},
+
+  {code:"D1", short:"Net output flows", name:"Net output flows", group:"beyond", col:28, lv:[1,1,1,2,2,2,3,3],
+   def:"Potential loads and benefits beyond the system boundary from reuse, recycling, energy recovery or other recovery of material arising in A4–A5, B2–B5 or C1–C4.",
+   covers:"Reported separately from the whole life carbon total — it is not a deduction from it.",
+   data:"Scenario based and highly sensitive to assumptions about future recovery. Report it, but never net it off.",
+   tags:["Reported separately","Never net off"]},
+  {code:"D2", short:"Exported utilities", name:"Exported utilities", group:"beyond", col:29, lv:[1,1,1,2,2,2,3,3],
+   def:"Potential benefits beyond the system boundary from utilities exported by the asset during B6–B8 — electric energy, thermal energy or potable water.",
+   covers:"For example surplus PV generation exported to the grid.",
+   data:"Modelled from generation and demand profiles; metered export data after completion.",
+   tags:["Reported separately"]}
+];
+
+const COLS = [
+  {n:"0–1", t:"Strategic definition, preparation and briefing"},
+  {n:"2", t:"Concept design"},
+  {n:"3", t:"Spatial coordination"},
+  {n:"4", t:"Technical design"},
+  {n:"5", t:"Manufacturing and construction"},
+  {n:"6", t:"Handover"},
+  {n:"7", t:"Use"},
+  {n:"EoL", t:"End of life", eol:true}
+];
+
+const PHASES = [
+  {span:1, label:"Early design", key:false},
+  {span:2, label:"Concept design assessment", key:true},
+  {span:1, label:"Technical design + at tender", key:true},
+  {span:1, label:"During construction", key:true},
+  {span:1, label:"Post-completion", key:true},
+  {span:1, label:"Renewal forecast in use", key:false},
+  {span:1, label:"End-of-life forecast", key:false}
+];
+
+const LEVELS = [
+  {lv:0, pct:0,  name:"Not normally quantified"},
+  {lv:1, pct:16, name:"Benchmark or default assumption"},
+  {lv:2, pct:38, name:"Design-stage forecast"},
+  {lv:3, pct:64, name:"Tender and site data"},
+  {lv:4, pct:92, name:"Measured or as-built"}
+];
+
+const groupOf = k => GROUPS.find(g => g.key === k);
+
+/* ------------------------------------------------------------------ flow */
+const flow = document.getElementById("flow");
+const modEls = [];
+
+GROUPS.forEach(g => {
+  const h = document.createElement("div");
+  h.className = "grp-label";
+  h.style.gridColumn = `${g.cols[0]} / ${g.cols[1] + 1}`;
+  h.style.setProperty("--accent", g.accent);
+  h.innerHTML = `<b>${g.name}</b><span>${g.range}</span>`;
+  flow.appendChild(h);
+});
+
+M.forEach(m => {
+  const g = groupOf(m.group);
+  const el = document.createElement("button");
+  el.type = "button";
+  el.className = "mod";
+  el.style.gridColumn = `${m.col} / ${m.col + 1}`;
+  el.style.setProperty("--accent", g.accent);
+  el.innerHTML = `<span class="code">${m.code}</span><span class="nm">${m.short || m.name}</span>`;
+  el.addEventListener("click", () => select(m));
+  flow.appendChild(el);
+  modEls.push({el, m});
+});
+
+const bnd = document.createElement("div");
+bnd.className = "boundary";
+bnd.style.gridColumn = "28 / 29";
+flow.appendChild(bnd);
+
+SCOPES.forEach((s, i) => {
+  const row = 3 + (i < 4 ? (i === 0 ? 0 : (s.key === "embodied" ? 1 : 0)) : 2);
+  s.spans.forEach((span, j) => {
+    const b = document.createElement("div");
+    b.className = "brk";
+    b.dataset.scope = s.key;
+    b.style.gridColumn = `${span[0]} / ${span[1] + 1}`;
+    b.style.gridRow = String(row);
+    b.style.setProperty("--accent", s.accent);
+    b.innerHTML = j === 0
+      ? `${s.label} <span class="rng">${s.range}</span>`
+      : `<span class="rng">${s.range.includes("excl") ? "… continued" : s.range}</span>`;
+    flow.appendChild(b);
+  });
+  if (s.spans.length > 1) {
+    const j = document.createElement("div");
+    j.className = "brk joiner";
+    j.dataset.scope = s.key;
+    j.style.gridColumn = `${s.spans[0][1] + 1} / ${s.spans[1][0]}`;
+    j.style.gridRow = String(row);
+    flow.appendChild(j);
+  }
+});
+
+const bn = document.createElement("div");
+bn.className = "boundary-note";
+bn.style.gridColumn = "18 / 30";
+bn.textContent = "Outside the system boundary — reported separately";
+flow.appendChild(bn);
+
+/* ------------------------------------------------------------ RIBA band */
+const STAGES = [
+  {cols:[1,4],   num:"0 › 1 › 2 › 3 › 4", name:"", first:true, title:"Strategic definition, preparation and briefing, concept design, spatial coordination, technical design"},
+  {cols:[5,9],   num:"5",                 name:"Manufacturing and construction"},
+  {cols:[10,10], num:"6",                 name:"", title:"Handover"},
+  {cols:[11,23], num:"7",                 name:"Use"}
+];
+
+const cap = document.createElement("div");
+cap.className = "riba-cap";
+cap.textContent = "RIBA Plan of Work 2020 — each stage under the modules it describes · stage 6, handover, is a moment rather than a span";
+flow.appendChild(cap);
+
+STAGES.forEach(st => {
+  const d = document.createElement("div");
+  d.className = "seg" + (st.first ? " first" : "");
+  d.style.gridColumn = `${st.cols[0]} / ${st.cols[1] + 1}`;
+  d.innerHTML = `<b>${st.num}</b>${st.name ? `<span>${st.name}</span>` : ""}`;
+  d.title = st.title || `RIBA stage ${st.num}`;
+  flow.appendChild(d);
+});
+
+const gap = document.createElement("div");
+gap.className = "gapzone";
+gap.style.gridColumn = "24 / 30";
+gap.textContent = "No RIBA stage covers modules C or D";
+flow.appendChild(gap);
+
+const loop = document.createElement("div");
+loop.className = "loop";
+loop.innerHTML = "<span>End-of-life outputs return as the next project's A1–A3</span>";
+flow.appendChild(loop);
+
+/* ---------------------------------------------------------------- matrix */
+const phaseRow = document.getElementById("phaseRow");
+const headRow = document.getElementById("headRow");
+const mxBody = document.getElementById("mxBody");
+
+phaseRow.appendChild(document.createElement("div"));
+PHASES.forEach(p => {
+  const d = document.createElement("div");
+  d.className = "phase" + (p.key ? " key" : "");
+  d.style.gridColumn = `span ${p.span}`;
+  d.textContent = p.label;
+  phaseRow.appendChild(d);
+});
+
+const corner = document.createElement("div");
+corner.className = "mx-head";
+corner.innerHTML = '<span class="t mono" style="font-size:10.5px;letter-spacing:.14em;text-transform:uppercase">Module</span>';
+headRow.appendChild(corner);
+COLS.forEach(c => {
+  const d = document.createElement("div");
+  d.className = "mx-head" + (c.eol ? " eol" : "");
+  d.innerHTML = `<span class="n">${c.n}</span><span class="t">${c.t}</span>`;
+  headRow.appendChild(d);
+});
+
+const rowEls = [];
+let lastGroup = null;
+
+M.forEach(m => {
+  const g = groupOf(m.group);
+  if (m.group !== lastGroup) {
+    lastGroup = m.group;
+    const stripeRow = document.createElement("div");
+    stripeRow.className = "mx-row";
+    const s = document.createElement("div");
+    s.className = "stripe";
+    s.style.setProperty("--accent", g.accent);
+    s.textContent = `${g.name} — ${g.range}`;
+    stripeRow.appendChild(s);
+    mxBody.appendChild(stripeRow);
+  }
+
+  const row = document.createElement("div");
+  row.className = "mx-row";
+
+  const label = document.createElement("button");
+  label.type = "button";
+  label.className = "rowlabel";
+  label.style.setProperty("--accent", g.accent);
+  label.innerHTML = `<span class="code">${m.code}</span><span class="nm">${m.name}</span>`;
+  label.addEventListener("click", () => select(m));
+  row.appendChild(label);
+
+  const cells = [];
+  m.lv.forEach((lv, i) => {
+    const wrap = document.createElement("div");
+    wrap.className = "cellwrap";
+    const c = document.createElement("div");
+    c.className = "cell" + (lv === 0 ? " lv0" : "");
+    c.style.setProperty("--accent", g.accent);
+    c.style.setProperty("--lv", LEVELS[lv].pct);
+    c.title = `${m.code} at RIBA ${COLS[i].n}: ${LEVELS[lv].name}`;
+    wrap.appendChild(c);
+    row.appendChild(wrap);
+    cells.push(wrap);
+  });
+
+  mxBody.appendChild(row);
+  rowEls.push({label, cells, m});
+});
+
+const mxLegend = document.getElementById("mxLegend");
+LEVELS.forEach(l => {
+  const d = document.createElement("div");
+  d.className = "item";
+  d.innerHTML = `<span class="sw" style="--lv:${l.pct}"></span>${l.name}`;
+  mxLegend.appendChild(d);
+});
+
+/* ----------------------------------------------------------- curve chart */
+(function drawCurve() {
+  const svg = document.getElementById("curve");
+  const ns = "http://www.w3.org/2000/svg";
+  const px = t => 2 + t * 996;          // the svg sits directly over the data columns
+  const py = v => 20 + v * 90;
+
+  // influence falls away as the design fixes; certainty of information rises
+  const influence = t => Math.pow(t, 0.55);
+  const certainty = t => 1 - Math.pow(t, 2.1);
+
+  function curve(fn, stroke) {
+    let d = "";
+    for (let i = 0; i <= 40; i++) {
+      const t = i / 40;
+      d += (i ? "L" : "M") + px(t).toFixed(1) + "," + py(fn(t)).toFixed(1);
+    }
+    const p = document.createElementNS(ns, "path");
+    p.setAttribute("d", d);
+    p.setAttribute("fill", "none");
+    p.setAttribute("stroke", stroke);
+    p.setAttribute("stroke-width", "1.6");
+    svg.appendChild(p);
+  }
+
+  curve(influence, "var(--product)");   // descends
+  curve(certainty, "var(--beyond)");    // ascends
+
+  function label(text, t, y, fill) {
+    const el = document.createElementNS(ns, "text");
+    el.setAttribute("x", px(t));
+    el.setAttribute("y", y);
+    el.setAttribute("fill", fill);
+    el.setAttribute("font-size", "8.5");
+    el.setAttribute("font-family", "IBM Plex Mono, monospace");
+    el.textContent = text;
+    svg.appendChild(el);
+  }
+  label("Sphere of influence — opportunity to reduce carbon", 0.01, 13, "var(--product)");
+  label("Certainty of information — from default assumptions to as built", 0.01, 127, "var(--beyond)");
+})();
+
+/* ----------------------------------------------------------- interaction */
+const detail = document.getElementById("detail");
+
+function select(m) {
+  const g = groupOf(m.group);
+  modEls.forEach(x => x.el.classList.toggle("sel", x.m === m));
+  rowEls.forEach(x => x.label.classList.toggle("sel", x.m === m));
+  detail.style.setProperty("--accent", g.accent);
+  detail.innerHTML = `
+    <span class="code-lg">${m.code} &middot; ${g.name}</span>
+    <h3>${m.name}</h3>
+    <p>${m.def}</p>
+    <dl>
+      <div><dt>What sits inside it</dt><dd>${m.covers}</dd></div>
+      <div><dt>How the data changes</dt><dd>${m.data}</dd></div>
+    </dl>
+    <div class="tags">${m.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+  `;
+  detail.scrollIntoView({block:"nearest", behavior:"smooth"});
+}
+
+const scopeBar = document.getElementById("scopes");
+let activeScope = null;
+
+SCOPES.forEach(s => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "scope-btn";
+  b.dataset.scope = s.key;
+  b.innerHTML = `${s.label} <span class="rng">${s.range}</span>`;
+  b.addEventListener("click", () => {
+    activeScope = activeScope === s.key ? null : s.key;
+    [...scopeBar.querySelectorAll(".scope-btn")].forEach(x =>
+      x.classList.toggle("on", x.dataset.scope === activeScope));
+    applyScope();
+  });
+  scopeBar.appendChild(b);
+});
+
+function applyScope() {
+  const s = SCOPES.find(x => x.key === activeScope);
+  modEls.forEach(({el, m}) => el.classList.toggle("dim", !!s && !s.mods(m)));
+  rowEls.forEach(({label, cells, m}) => {
+    const off = !!s && !s.mods(m);
+    label.classList.toggle("dim", off);
+    cells.forEach(c => c.classList.toggle("dim", off));
+  });
+  [...document.querySelectorAll(".brk")].forEach(b =>
+    b.classList.toggle("dim", !!s && b.dataset.scope !== activeScope));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+---
+layout: page
+title: WLCA modules and RIBA Plan of Work
+permalink: /projects/wlca-modules
+---
+
+<p>The RIBA Plan of Work and the WLCA system boundary describe the same project, but they do not cover the same
+ground. Stages 0&ndash;4 broadly correspond to modules A0&ndash;A3, stage 5 to A4&ndash;A5, and stages 6&ndash;7 to
+the B modules. Then the Plan of Work stops. <em>Nothing in it corresponds to modules C or D.</em> End of life and
+what lies beyond the system boundary have no stage, no deliverable and no fee scope &mdash; yet a compliant
+assessment has to forecast them from concept design onwards.</p>
+
+<p>That gap is what this drawing is for. The first view puts the RIBA stages underneath the modules whose activities
+they describe, so the uncovered ground is visible rather than argued. The second view is the counterpart: not what a
+stage describes, but what you have to answer for at each stage &mdash; where every module, C and D included, is in
+scope from concept design, and only the firmness of the answer changes.</p>
+
+<div class="wlca-embed">
+  <iframe src="{{ '/assets/wlca-modules/' | relative_url }}"
+          title="WLCA life cycle modules mapped against the RIBA Plan of Work"></iframe>
+</div>
+
+<p><a href="{{ '/assets/wlca-modules/' | relative_url }}">Open the diagram on its own page ↗</a></p>
+
+<h3>Sources and caveats</h3>
+
+<p>Module definitions and scope boundaries are from <em>Whole life carbon assessment for the built environment</em>,
+RICS professional standard, 2nd edition (effective July 2024), sections 2.1&ndash;2.2 and 5.1&ndash;5.5. The
+project-phase mapping follows Table 1 of that standard; data sources by phase follow Tables 7 and 8. Module structure
+derives from BS EN 15978 and BS EN 17472.</p>
+
+<p>The four-level maturity shading in the second view is not a table in the standard. It is my reading of Tables 7
+and 8 alongside normal practice, offered as a rule of thumb &mdash; procurement route, asset type and client
+requirements all move it. Module A0 is generally assumed negligible for buildings but can be significant for
+infrastructure and masterplans; B8 is optional for buildings. Stage 6 sits over one column because handover is a
+moment rather than a span, not because it corresponds to module B1.1.</p>
+
+<style>
+.wlca-embed {
+  position: relative;
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  padding: 0 16px;
+  box-sizing: border-box;
+  margin-top: 1.8em;
+  margin-bottom: 1em;
+}
+
+.wlca-embed iframe {
+  display: block;
+  width: 100%;
+  height: 2800px;
+  border: 0;
+  overflow: hidden;
+}
+</style>
+
+<script>
+(function () {
+  var frame = document.querySelector('.wlca-embed iframe');
+  if (!frame) return;
+
+  function fit() {
+    try {
+      var doc = frame.contentDocument;
+      if (doc && doc.documentElement) {
+        frame.style.height = (doc.documentElement.scrollHeight + 8) + 'px';
+      }
+    } catch (e) {
+      /* cross-origin or not ready — keep the fallback height */
+    }
+  }
+
+  frame.addEventListener('load', fit);
+  window.addEventListener('resize', fit);
+
+  // the frame may already have loaded before this ran, so poll briefly too
+  var tries = 0;
+  var timer = setInterval(function () {
+    fit();
+    if (++tries > 16) clearInterval(timer);
+  }, 300);
+})();
+</script>
