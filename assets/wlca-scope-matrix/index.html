@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>WLCA Targets & Scope Matrix</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root{
+  --paper:#E3DED3;
+  --surface:#EFEAE0;
+  --surface-2:#E8E1D4;
+  --ink:#2E2A22;
+  --ink-2:#4A4030;
+  --muted:#7A6E5C;
+  --line:rgba(46,42,34,.20);
+  --line-soft:rgba(46,42,34,.11);
+  --rule:rgba(46,42,34,.34);
+  --shadow:none;
+
+  --limit:#9E3122;
+  --report:#0A6058;
+  --separate:#8A5A12;
+  --partial:#5C3F9C;
+  --method:#3F6B4A;
+  --none:#7A6E5C;
+  --flag:#9E3122;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;
+}
+
+.wrap{max-width:none;margin:0;padding:6px 0 10px;display:flex;flex-direction:column;gap:26px}
+
+.eyebrow{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;
+}
+h1{
+  font-family:"Space Grotesk","Helvetica Neue",Arial,sans-serif;font-weight:700;
+  font-size:clamp(30px,3.3vw,48px);line-height:1.03;letter-spacing:-.025em;margin:0;max-width:22ch;text-wrap:balance;
+}
+.standfirst{margin:16px 0 0;max-width:68ch;color:var(--ink-2);font-size:16.5px}
+
+h2{font-family:"Space Grotesk",Arial,sans-serif;font-weight:700;font-size:25px;letter-spacing:-.015em;margin:0;text-wrap:balance}
+.section-head{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;margin-bottom:18px}
+.section-head p{margin:0;color:var(--muted);font-size:14.5px;max-width:74ch}
+
+/* controls */
+.controls{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:0}
+.ctl-label{
+  font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted);
+}
+.btn{
+  font:inherit;font-size:13px;font-weight:500;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink-2);
+  border-radius:6px;padding:6px 11px;cursor:pointer;
+  transition:background .15s ease,border-color .15s ease,color .15s ease;
+}
+.btn:hover{border-color:var(--rule)}
+.btn.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn:focus-visible{outline:2px solid var(--limit);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.search{
+  font:inherit;font-size:14px;width:290px;max-width:100%;
+  color:var(--ink);background:var(--surface);border:1px solid var(--line);
+  border-radius:6px;padding:7px 11px;outline:none;
+}
+.search::placeholder{color:var(--muted)}
+.search:focus-visible{border-color:var(--report);box-shadow:0 0 0 3px color-mix(in srgb,var(--report) 24%,transparent)}
+
+.board{
+  background:var(--surface);border:1px solid var(--line);border-radius:10px;
+  padding:22px;box-shadow:var(--shadow);
+}
+.view{display:none}
+.view.active{display:block}
+
+/* tables */
+.tw{overflow:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface);max-height:78vh}
+table{width:100%;border-collapse:separate;border-spacing:0}
+th,td{
+  border-bottom:1px solid var(--line-soft);border-right:1px solid var(--line-soft);
+  vertical-align:top;text-align:left;padding:11px 12px;font-size:13px;line-height:1.35;
+}
+th{
+  position:sticky;top:0;z-index:4;background:var(--surface-2);color:var(--ink);
+  font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  font-weight:500;border-bottom:1px solid var(--line);
+}
+th:first-child,td:first-child{
+  position:sticky;left:0;z-index:3;background:var(--surface);
+  min-width:230px;max-width:280px;border-right:1px solid var(--line);
+}
+th:first-child{z-index:5;background:var(--surface-2)}
+tbody tr:hover td{background:var(--surface-2)}
+tr.hidden{display:none}
+
+.f-title{font-weight:600;font-size:14px;line-height:1.2;margin-bottom:6px;letter-spacing:-.01em}
+.chiprow{display:flex;flex-wrap:wrap;gap:5px}
+.cat,.status{
+  border-radius:99px;padding:3px 8px;font-size:10.5px;font-weight:600;
+  display:inline-flex;align-items:center;font-family:"IBM Plex Mono",monospace;letter-spacing:.03em;
+}
+.cat{background:color-mix(in srgb,var(--catc) 15%,transparent);color:var(--catc)}
+.status{background:var(--surface-2);color:var(--muted);box-shadow:inset 0 0 0 1px var(--line-soft)}
+
+.tag{
+  display:inline-flex;align-items:center;justify-content:center;min-width:76px;
+  border-radius:4px;padding:4px 8px;font-weight:600;font-size:10.5px;
+  font-family:"IBM Plex Mono",monospace;letter-spacing:.03em;white-space:nowrap;
+  background:color-mix(in srgb,var(--tc) 14%,transparent);color:var(--tc);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tc) 34%,transparent);
+}
+.tag.limit{--tc:var(--limit)} .tag.report{--tc:var(--report)} .tag.separate{--tc:var(--separate)}
+.tag.partial{--tc:var(--partial)} .tag.none{--tc:var(--none)} .tag.method{--tc:var(--method)}
+.muted{color:var(--muted);font-size:12px;display:block;margin-top:5px}
+
+/* at a glance */
+.glance{min-width:1140px;table-layout:fixed}
+.glance th:first-child,.glance td:first-child{width:200px;min-width:200px;max-width:200px}
+.glance thead th{vertical-align:bottom;padding-bottom:12px}
+.glance .fw-name{
+  font-family:"Space Grotesk",Arial,sans-serif;font-weight:700;font-size:15px;
+  letter-spacing:-.015em;text-transform:none;color:var(--ink);display:block;margin-bottom:3px;
+}
+.glance .fw-body{
+  font-family:"IBM Plex Sans",sans-serif;font-size:11.5px;letter-spacing:0;text-transform:none;
+  color:var(--muted);font-weight:400;display:block;
+}
+.glance .dim{
+  font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--muted);
+}
+.glance td{font-size:13px;color:var(--ink-2);transition:background .18s ease,box-shadow .18s ease}
+.glance td.val{background:color-mix(in srgb,var(--report) 7%,transparent)}
+body.flags .glance td.out{
+  background:color-mix(in srgb,var(--flag) 13%,transparent);
+  box-shadow:inset 2px 0 0 var(--flag);
+  color:var(--ink);
+}
+body.flags .glance td.out::after{
+  content:" ◆";color:var(--flag);font-size:9px;vertical-align:super;
+}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;
+  border-top:3px solid var(--catc,var(--rule));
+}
+.card.hidden{display:none}
+.card h3{font-family:"Space Grotesk",Arial,sans-serif;font-weight:700;font-size:19px;margin:10px 0 0;letter-spacing:-.02em}
+.card p{margin:10px 0 0;font-size:13.5px;color:var(--ink-2)}
+.card p b{color:var(--ink);font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}
+.fact{background:var(--surface-2);border:1px solid var(--line-soft);border-radius:7px;padding:8px 10px}
+.fact span{
+  display:block;font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:2px;
+}
+.fact b{font-size:12.5px;font-weight:600;line-height:1.2}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:14px}
+.chip{
+  font-family:"IBM Plex Mono",monospace;font-size:10.5px;
+  border:1px solid var(--line);border-radius:99px;padding:3px 9px;color:var(--muted);
+}
+
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.note{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px}
+.note h3{font-family:"Space Grotesk",Arial,sans-serif;font-weight:700;font-size:17px;margin:0 0 8px;letter-spacing:-.015em}
+.note p{margin:0;font-size:13.5px;color:var(--ink-2)}
+.note .n{
+  font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--muted);
+  display:block;margin-bottom:6px;letter-spacing:.1em;
+}
+
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:14px}
+.legend .item{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink-2)}
+
+.foot{border-top:1px solid var(--line);padding-top:18px;font-size:13px;color:var(--muted);max-width:92ch}
+.foot p{margin:0 0 8px}
+.foot strong{color:var(--ink-2);font-weight:600}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{body{background:#fff}.wrap{padding:0;max-width:none}.controls{display:none}.view{display:block!important;break-after:page}.tw{max-height:none;overflow:visible}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header>
+    <div class="controls">
+      <span class="ctl-label">View</span>
+      <div class="row" id="tabs">
+        <button class="btn on" data-view="glance">At a glance</button>
+        <button class="btn" data-view="comparison">Scope comparison</button>
+        <button class="btn" data-view="matrix">Module coverage</button>
+        <button class="btn" data-view="cards">Framework cards</button>
+        <button class="btn" data-view="notes">Scope traps</button>
+      </div>
+      <span class="ctl-label">Filter</span>
+      <div class="row" id="filters">
+        <button class="btn on" data-filter="all">All</button>
+        <button class="btn" data-filter="mandatory">Planning</button>
+        <button class="btn" data-filter="voluntary">Voluntary</button>
+        <button class="btn" data-filter="methodology">Methodology</button>
+        <button class="btn" data-filter="government">Government client</button>
+        <button class="btn" data-filter="proposal">Emerging</button>
+      </div>
+      <input id="search" class="search" type="search" placeholder="Search framework, module, FF&E, study period…" />
+    </div>
+  </header>
+
+
+  <!-- ------------------------------------------------ at a glance -->
+  <section class="view active" id="glance">
+    <div class="section-head">
+      <h2>At a glance</h2>
+      <p>The five frameworks most often set against each other on UK projects, across the six dimensions that
+        actually decide whether two numbers can be compared. Turn on divergence marking to see where a framework
+        breaks from the pack.</p>
+    </div>
+    <div class="board">
+      <div class="row" style="margin-bottom:14px">
+        <button class="btn" id="flagBtn">Mark divergences</button>
+        <span class="ctl-label" id="flagHint">off &mdash; showing values only</span>
+      </div>
+      <div class="tw">
+        <table class="glance" id="glanceTable"></table>
+      </div>
+      <div class="legend">
+        <div class="item"><span class="tag limit" style="min-width:0">◆</span> Breaks from the pack on this row &mdash; my reading, not a ranking</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------ comparison -->
+  <section class="view" id="comparison">
+    <div class="section-head">
+      <h2>Scope comparison</h2>
+      <p>All fourteen frameworks, with the four dimensions from the at-a-glance view carried across. Role, target,
+        module scope and element scope sit alongside the RICS edition, indicators, typologies and study period.</p>
+    </div>
+    <div class="board">
+      <div class="tw">
+        <table id="comparisonTable" style="min-width:1720px">
+          <thead><tr>
+            <th>Framework</th><th>Status</th><th>RICS edition</th><th>Indicators</th>
+            <th>Typologies</th><th>Study period</th>
+            <th>Main target or requirement</th><th>Module scope</th><th>Element scope and exclusions</th>
+          </tr></thead>
+          <tbody id="comparisonBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------ matrix -->
+  <section class="view" id="matrix">
+    <div class="section-head">
+      <h2>Module coverage</h2>
+      <p>Whether each module is limited, reported, treated separately, partially covered, outside the target, or
+        serving as a method input.</p>
+    </div>
+    <div class="board">
+      <div class="tw">
+        <table id="matrixTable" style="min-width:1480px">
+          <thead><tr>
+            <th>Framework</th><th>A1–A5 upfront</th><th>B1–B5 in-use embodied</th><th>B6 energy</th>
+            <th>B7 water</th><th>C1–C4 end of life</th><th>D beyond boundary</th><th>B8 user</th>
+            <th>FF&E</th><th>External works</th>
+          </tr></thead>
+          <tbody id="matrixBody"></tbody>
+        </table>
+      </div>
+      <div class="legend" id="matrixLegend"></div>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------ cards -->
+  <section class="view" id="cards">
+    <div class="section-head">
+      <h2>Framework cards</h2>
+      <p>One card per framework, for briefing notes and workshops.</p>
+    </div>
+    <div class="cards" id="cardsContainer"></div>
+  </section>
+
+  <!-- ------------------------------------------------ notes -->
+  <section class="view" id="notes">
+    <div class="section-head">
+      <h2>Scope traps</h2>
+      <p>The mismatches that most often produce a wrong benchmark, a double count or an unfair comparison.</p>
+    </div>
+    <div class="notes" id="notesContainer"></div>
+  </section>
+
+  <footer class="foot">
+    <p>The at-a-glance comparison follows a Buro Happold summary of BREEAM NC v7, LETI/RIBA (2021), UK NZCBS,
+      GLA (2022) and other local planning authorities. Module definitions, element categories and reference study
+      periods are from <em>Whole life carbon assessment for the built environment</em>, RICS professional standard,
+      2nd edition. Divergence marking is an editorial judgement, not a ranking &mdash; see the notes below the
+      diagram.</p>
+  </footer>
+
+</main>
+
+<script>
+/* ------------------------------------------------------------- at a glance */
+const GLANCE_COLS = [
+  {k:"breeam",  name:"BREEAM NC v7",  body:"BRE"},
+  {k:"letiriba",name:"LETI / RIBA",   body:"LETI and RIBA, 2021"},
+  {k:"nzcbs",   name:"UK NZCBS",      body:"UK Net Zero Carbon Buildings Standard"},
+  {k:"gla",     name:"GLA",           body:"Greater London Authority, 2022"},
+  {k:"lpa",     name:"Other LPAs",    body:"Local planning authorities"}
+];
+
+/* out:true marks the cell that breaks from the pack on that row */
+const GLANCE_ROWS = [
+  {dim:"RICS methodology", cells:[
+    {v:"2nd edition (approximately)", out:true},
+    {v:"1st edition"}, {v:"2nd edition"}, {v:"1st edition"}, {v:"Varies", varies:true}]},
+  {dim:"Environmental impact indicators", cells:[
+    {v:"Carbon plus others", out:true},
+    {v:"Carbon only"}, {v:"Carbon only"}, {v:"Carbon only"}, {v:"Typically carbon only", varies:true}]},
+  {dim:"Target / limit module scope", cells:[
+    {v:"A–C (exc. B6/B7)", out:true},
+    {v:"A1–A5 plus A–C (exc. B6/B7)"},
+    {v:"A1–A5", out:true},
+    {v:"A1–A5 plus A–C (exc. B6/B7)"},
+    {v:"Varies", varies:true}]},
+  {dim:"Building elements", cells:[
+    {v:"Full fit-out, including PV and external works", out:true},
+    {v:"Cat A, excluding external works, loose FF&E and renewables"},
+    {v:"Cat A, excluding external works, loose FF&E and renewables — full fit-out for offices"},
+    {v:"Cat A, but including external works and renewables", out:true},
+    {v:"Varies", varies:true}]},
+  {dim:"Building typologies", cells:[
+    {v:"8 typologies", out:true},
+    {v:"4 typologies"},
+    {v:"13 typologies", out:true},
+    {v:"4 typologies"},
+    {v:"Varies", varies:true}]},
+  {dim:"Study period", cells:[
+    {v:"50 years", out:true},
+    {v:"60 years"}, {v:"60 years"}, {v:"60 years"}, {v:"Typically 60 years", varies:true}]}
+];
+
+/* ------------------------------------------------------------- frameworks */
+const frameworks = [
+  {
+    id:"rics", title:"RICS WLCA professional standard, 2nd ed.",
+    status:"Professional standard / methodology", group:"methodology", cat:"var(--method)",
+    ricsEd:"This is the standard", indicators:"Carbon (GWP)", typologies:"All built assets",
+    rsp:"60 yrs buildings · 120 yrs infrastructure · 20 + 60 yrs fit-out",
+    target:"No carbon limits. Provides the calculation and reporting methodology everything else sits on.",
+    modules:"Full WLCA: A0–A5, B1–B8, C1–C4, with D1/D2 reported separately.",
+    elements:"Buildings, infrastructure, retrofit, fit-out and masterplans. All relevant element categories; external works within the site boundary and retained or demolished elements are dealt with explicitly.",
+    matrix:{a15:["report","Methodology"],b15:["report","Methodology"],b6:["report","Methodology"],b7:["report","Methodology"],c14:["report","Methodology"],d:["report","Separate"],b8:["report","Optional"],ffe:["report","In scope if relevant"],external:["report","In scope"]},
+    chips:["A0–A5","B1–B8","C1–C4","D separate","External works"]
+  },
+  {
+    id:"breeam", title:"BREEAM UK New Construction v7",
+    status:"Voluntary certification scheme", group:"voluntary", cat:"var(--limit)",
+    ricsEd:"2nd edition (approximately)", indicators:"Carbon plus other environmental impact indicators",
+    typologies:"8 typologies", rsp:"50 years",
+    target:"Credit-based. Mat 01 rewards building life cycle assessment and improvement against a reference case rather than setting one fixed carbon limit.",
+    modules:"A–C excluding B6 and B7 for the LCA-scored scope; operational energy is credited separately under the energy section.",
+    elements:"Full fit-out, including PV and external works — the widest element scope of the five compared here.",
+    matrix:{a15:["report","Assessed within A–C"],b15:["report","Assessed within A–C"],b6:["separate","Energy credits, separate"],b7:["separate","Water credits, separate"],c14:["report","Assessed within A–C"],d:["separate","Reported separately"],b8:["none","Not in LCA scope"],ffe:["report","Full fit-out included"],external:["report","Included, with PV"]},
+    chips:["A–C exc. B6/B7","Full fit-out","PV included","External works","50-yr period"]
+  },
+  {
+    id:"leti", title:"LETI Climate Emergency Design Guide / target alignment",
+    status:"Voluntary industry target guidance", group:"voluntary", cat:"var(--partial)",
+    ricsEd:"1st edition", indicators:"Carbon only", typologies:"4 typologies", rsp:"60 years",
+    target:"Original targets focus on upfront embodied carbon. Later alignment asks for both upfront and life cycle embodied scopes to be reported.",
+    modules:"Primarily A1–A5 upfront carbon excluding sequestration. Alignment asks for total embodied carbon A1–A5, B1–B5 and C1–C4 including sequestration, with D separately.",
+    elements:"Substructure, superstructure, finishes, fixed FF&E, building services and refrigerant leakage. Excludes external works outside the building footprint, loose FF&E and renewables. Cat A included; Cat B reported separately.",
+    matrix:{a15:["limit","Target"],b15:["report","Report total embodied"],b6:["separate","Operational guidance"],b7:["none","Not core target"],c14:["report","Report total embodied"],d:["separate","Report separately"],b8:["none","Not core target"],ffe:["partial","Fixed included; loose and Cat B separate"],external:["none","Outside footprint excluded"]},
+    chips:["A1–A5 target","A–C report","Fixed FF&E","Cat B separate","External works excluded"]
+  },
+  {
+    id:"riba", title:"RIBA 2030 Climate Challenge",
+    status:"Voluntary practice target", group:"voluntary", cat:"var(--partial)",
+    ricsEd:"1st edition", indicators:"Carbon only, plus separate water and energy targets",
+    typologies:"4 typologies", rsp:"60 years",
+    target:"Operational energy, embodied carbon, potable water and health and wellbeing targets.",
+    modules:"Embodied carbon target uses A1–A5, B1–B5 and C1–C4 including sequestration. Operational energy is a separate EUI target.",
+    elements:"Minimum 95% of cost. Substructure, superstructure, finishes, fixed FF&E, building services and refrigerant leakage. Building-focused rather than wider-site external works.",
+    matrix:{a15:["limit","In embodied target"],b15:["limit","In embodied target"],b6:["separate","Separate EUI target"],b7:["separate","Separate water target"],c14:["limit","In embodied target"],d:["none","Not part of target"],b8:["none","Not core target"],ffe:["partial","Fixed included"],external:["partial","Building-focused"]},
+    chips:["A1–A5","B1–B5","C1–C4","EUI separate","Fixed FF&E"]
+  },
+  {
+    id:"uknzcbs", title:"UK Net Zero Carbon Buildings Standard",
+    status:"Voluntary verification standard", group:"voluntary", cat:"var(--limit)",
+    ricsEd:"2nd edition", indicators:"Carbon only", typologies:"13 typologies", rsp:"60 years",
+    target:"Defines and verifies whether a building is net zero carbon aligned.",
+    modules:"Upfront embodied limits are set on A1–A5 — the narrowest target scope of the five compared here. Operational energy is verified from metered in-use data after occupation.",
+    elements:"Cat A, excluding external works, loose FF&E and renewables — but full fit-out for offices. Project, building type and responsibility-route specific, with landlord-only and tenant-only routes.",
+    matrix:{a15:["limit","Upfront carbon limit"],b15:["report","Report / future strengthening"],b6:["limit","Measured in-use limit"],b7:["separate","Wider standard"],c14:["report","Report; not core limit"],d:["separate","Depends on route"],b8:["none","Not core metric"],ffe:["partial","Route-dependent; full fit-out for offices"],external:["none","Excluded from limit"]},
+    chips:["A1–A5 limit","Measured EUI","13 typologies","Landlord route","Tenant route"]
+  },
+  {
+    id:"gla", title:"GLA whole life-cycle carbon assessments guidance",
+    status:"Planning requirement, referable London applications", group:"mandatory", cat:"var(--report)",
+    ricsEd:"1st edition", indicators:"Carbon only", typologies:"4 typologies", rsp:"60 years",
+    target:"All referable applications must submit a WLCA; non-referable major developments are encouraged to.",
+    modules:"Reporting covers A1–A5, B1–B5, B6, B7, C1–C4 and D. Benchmarks are set for A1–A5 and for A–C excluding B6, B7 and D.",
+    elements:"RICS/NRM element categories: demolition, facilitating works, substructure, superstructure, finishes, FF&E, MEP — and, unlike LETI and UK NZCBS, external works and renewables are included. Loose non-building Cat B items sit outside shell-and-core scope.",
+    matrix:{a15:["report","Report plus benchmark"],b15:["report","Report plus A–C benchmark"],b6:["report","Report; not benchmarked"],b7:["report","Report; not benchmarked"],c14:["report","Report plus A–C benchmark"],d:["separate","Report; not benchmarked"],b8:["none","Not core reporting"],ffe:["partial","FF&E in scope; loose Cat B excluded"],external:["report","Included, with renewables"]},
+    chips:["Planning WLCA","A1–A5 benchmark","A–C benchmark","External works","Renewables"]
+  },
+  {
+    id:"city", title:"City of London carbon options guidance",
+    status:"Local planning guidance", group:"mandatory", cat:"var(--report)",
+    ricsEd:"Follows GLA — 1st edition", indicators:"Typically carbon only", typologies:"Varies", rsp:"Typically 60 years",
+    target:"Early-stage carbon optioneering and WLCA, especially for major development and demolition or retention decisions.",
+    modules:"Application-stage WLCA follows GLA guidance. Schemes should meet the GLA standard A1–A5 benchmark as a minimum and aim at the aspirational A–C benchmark.",
+    elements:"Adds an optioneering layer: applicants compare retention, retrofit and redevelopment before fixing the scheme. Scope otherwise follows GLA and RICS.",
+    matrix:{a15:["limit","GLA standard benchmark minimum"],b15:["report","Options appraisal"],b6:["report","Via GLA"],b7:["report","Via GLA"],c14:["report","GLA aspirational A–C"],d:["separate","Report"],b8:["none","Not core"],ffe:["partial","Follows GLA/RICS"],external:["partial","Follows GLA/RICS"]},
+    chips:["Local policy","Carbon options","Retrofit vs demolition","GLA-aligned"]
+  },
+  {
+    id:"westminster", title:"Westminster retrofit first / Policy 43",
+    status:"Local planning policy guidance", group:"mandatory", cat:"var(--report)",
+    ricsEd:"2nd edition", indicators:"Typically carbon only", typologies:"Varies", rsp:"Typically 60 years",
+    target:"Prioritises retention and retrofit. Substantial demolition must be justified through sequential tests and a carbon options appraisal.",
+    modules:"Uses RICS WLCA 2nd edition for the options appraisal. Where demolition is justified on carbon grounds, the proposed scheme's whole life carbon must be lower than the alternatives considered.",
+    elements:"Emphasis on retention, structural feasibility, reuse and pre-redevelopment audit rather than a universal numeric benchmark.",
+    matrix:{a15:["report","Options appraisal"],b15:["report","WLC comparison"],b6:["report","Where relevant"],b7:["partial","Depends on assessment"],c14:["report","WLC comparison"],d:["separate","Where relevant"],b8:["none","Not central"],ffe:["partial","Per RICS scope"],external:["partial","Per RICS scope"]},
+    chips:["Retrofit first","Options appraisal","RICS 2nd ed.","Demolition justification"]
+  },
+  {
+    id:"dfe", title:"DfE technical manual — schools",
+    status:"Government client requirement", group:"government", cat:"var(--method)",
+    ricsEd:"2nd edition", indicators:"Carbon only", typologies:"Schools and colleges", rsp:"60 years",
+    target:"New school and college buildings must meet an A1–A5 embodied carbon requirement of 550 kgCO₂e/m² GIFA, excluding foundations below 1m from finished floor level.",
+    modules:"Requires whole life carbon A–C and D to be reported over a 60-year period, but the hard target sits on A1–A5.",
+    elements:"FF&E, facilitating works, prefabricated buildings, works to existing buildings and external works are report-only and excluded from the target. MEP including PV is inside it.",
+    matrix:{a15:["limit","550 kgCO₂e/m² GIFA"],b15:["report","Report A–C"],b6:["separate","Separate requirements"],b7:["separate","Separate"],c14:["report","Report A–C"],d:["report","Report D"],b8:["none","Not target"],ffe:["none","Report only"],external:["none","Report only"]},
+    chips:["A1–A5 limit","Schools","MEP included","FF&E excluded from target"]
+  },
+  {
+    id:"gpa", title:"Government Property Agency workplace guidance",
+    status:"Government estate guidance", group:"government", cat:"var(--method)",
+    ricsEd:"Not specified", indicators:"Carbon only", typologies:"Offices", rsp:"Not specified",
+    target:"For GPA portfolio offices, A1–A5 embodied carbon of ≤350 kgCO₂e/m² by 2030, on a trajectory from 600 kgCO₂e/m² in 2020.",
+    modules:"Target is A1–A5 upfront embodied carbon, with a supporting A1–A3 product target of <250 kgCO₂e/m².",
+    elements:"Includes reuse and design-for-reuse ambitions. Portfolio and client guidance rather than general regulation; FF&E and external works are not the core focus.",
+    matrix:{a15:["limit","Trajectory to 350 kgCO₂e/m²"],b15:["none","Not core target"],b6:["separate","Separate estate targets"],b7:["none","Not core target"],c14:["none","Not core target"],d:["none","Not core target"],b8:["none","Not target"],ffe:["partial","Not core focus"],external:["partial","Not core focus"]},
+    chips:["A1–A5 limit","Offices","Government estate","A1–A3 sub-target"]
+  },
+  {
+    id:"istructe", title:"IStructE / SCORS structural carbon guidance",
+    status:"Discipline guidance and rating", group:"methodology", cat:"var(--method)",
+    ricsEd:"3rd edition of the guide aligns to RICS 2nd", indicators:"Carbon only",
+    typologies:"Not typology-based — structural packages", rsp:"Not applicable",
+    target:"Supports structural embodied carbon assessment. SCORS is a rating band rather than a regulatory limit.",
+    modules:"Primarily structural upfront carbon, typically A1–A5, focused on substructure and superstructure.",
+    elements:"Does not cover FF&E, finishes, MEP or operational modules. Useful for setting a structural package target inside a broader WLCA.",
+    matrix:{a15:["method","Structural A1–A5"],b15:["none","Not core"],b6:["none","No"],b7:["none","No"],c14:["none","Not core"],d:["none","No"],b8:["none","No"],ffe:["none","No"],external:["none","No"]},
+    chips:["Structure only","A1–A5","SCORS bands","Package target"]
+  },
+  {
+    id:"cibse", title:"CIBSE TM65 and the TM65 series",
+    status:"MEP embodied carbon methodology", group:"methodology", cat:"var(--method)",
+    ricsEd:"Method input to any edition", indicators:"Carbon only",
+    typologies:"Not typology-based — MEP products", rsp:"Not applicable",
+    target:"Not a target-setting framework. Gives a method for estimating MEP embodied carbon where EPDs are unavailable.",
+    modules:"Product and equipment-level methodology, used as an input to RICS, GLA, LETI, RIBA, BREEAM and UK NZCBS assessments.",
+    elements:"Building services products, with sector extensions for residential heating, lighting and logistics. Fills a data gap rather than setting building-level limits.",
+    matrix:{a15:["method","MEP method input"],b15:["method","Replacement cycles"],b6:["none","No"],b7:["none","No"],c14:["method","MEP end of life"],d:["none","No"],b8:["none","No"],ffe:["none","No"],external:["none","No"]},
+    chips:["MEP","Methodology","EPD fallback","Product-level"]
+  },
+  {
+    id:"partz", title:"Part Z proposal",
+    status:"Industry proposal, not law", group:"proposal", cat:"var(--separate)",
+    ricsEd:"Would follow RICS", indicators:"Carbon only", typologies:"Major projects over thresholds", rsp:"Not specified",
+    target:"Proposed Building Regulations amendment: mandatory whole life carbon assessment, followed by upfront embodied carbon limits.",
+    modules:"Proposed assessment scope A1–A5, B1–B7, C1–C4 and D, with limits focused on A1–A5.",
+    elements:"Would apply to major projects over suggested thresholds; element scope would depend on final drafting.",
+    matrix:{a15:["limit","Future limit proposed"],b15:["report","Report"],b6:["report","Report"],b7:["report","Report"],c14:["report","Report"],d:["separate","Report separately"],b8:["none","Not central"],ffe:["partial","Depends on drafting"],external:["partial","Depends on drafting"]},
+    chips:["Proposal","A1–A5 future limit","A–C report","Not law"]
+  },
+  {
+    id:"banes", title:"Bath & North East Somerset emerging policy",
+    status:"Emerging local planning policy", group:"proposal", cat:"var(--separate)",
+    ricsEd:"Likely to follow GLA/RICS", indicators:"Typically carbon only", typologies:"Varies", rsp:"Typically 60 years",
+    target:"Considering a whole life carbon assessment requirement for major development; no carbon threshold at consultation stage.",
+    modules:"Assessment requirement under consideration, likely to align with RICS and GLA-style reporting if adopted.",
+    elements:"An example of local authorities moving to reporting first, before setting hard embodied carbon limits.",
+    matrix:{a15:["report","Potential reporting"],b15:["report","Potential reporting"],b6:["partial","Likely separate"],b7:["partial","Likely separate"],c14:["report","Potential reporting"],d:["separate","Potential separate"],b8:["none","Not clear"],ffe:["partial","To be defined"],external:["partial","To be defined"]},
+    chips:["Emerging policy","Reporting first","No threshold yet"]
+  },
+  {
+    id:"cambridge", title:"Greater Cambridge local plan / UK NZCBS alignment",
+    status:"Local plan evidence and policy development", group:"proposal", cat:"var(--separate)",
+    ricsEd:"Via UK NZCBS — 2nd edition", indicators:"Typically carbon only", typologies:"Varies", rsp:"Typically 60 years",
+    target:"Uses UK NZCBS as a reference point, especially for EUI targets, while recognising planning-stage enforceability issues.",
+    modules:"Currently more focused on operational energy than embodied carbon policy. UK NZCBS embodied limits are recognised as A1–A5 upfront carbon.",
+    elements:"An example of local policy selectively borrowing UK NZCBS targets while acknowledging that full verification is difficult at planning stage.",
+    matrix:{a15:["partial","UK NZCBS reference"],b15:["none","Not current focus"],b6:["limit","EUI reference"],b7:["separate","Not central"],c14:["none","Not current focus"],d:["none","Not core"],b8:["none","No"],ffe:["partial","Not central"],external:["partial","Not central"]},
+    chips:["Local plan evidence","EUI","UK NZCBS reference","Planning challenge"]
+  }
+];
+
+const TRAPS = [
+  {t:"Study periods do not match", p:"RICS fixes the reference study period at 60 years for buildings. BREEAM's LCA runs over 50. A B-module total computed over 50 years is not comparable with one over 60, and the gap widens with every replacement cycle you cross."},
+  {t:"A1–A5 is not A–C", p:"UK NZCBS limits upfront carbon on A1–A5. BREEAM scores A–C excluding B6 and B7. LETI/RIBA and GLA ask for both. Normalise the module scope before comparing any two numbers."},
+  {t:"Two live RICS editions", p:"LETI/RIBA and GLA sit on the 1st edition; UK NZCBS and BREEAM on the 2nd. The 2nd edition changed module structure, mandatory reporting and scenario rules, so identical-looking scopes can still be calculated differently."},
+  {t:"Only BREEAM counts more than carbon", p:"Every other framework here is carbon-only. BREEAM assesses carbon alongside other environmental impact indicators, so a BREEAM LCA is doing a different job from a WLCA even where the modules coincide."},
+  {t:"External works and renewables split the field", p:"BREEAM includes both. GLA includes both. LETI/RIBA and UK NZCBS exclude both from the target scope. On a PV-heavy or landscape-heavy scheme this alone can move the headline figure."},
+  {t:"Fit-out depends on who is asking", p:"UK NZCBS asks for Cat A generally but full fit-out for offices. BREEAM asks for full fit-out. LETI/RIBA report Cat B separately. Loose FF&E is the item most often silently dropped."},
+  {t:"Typology counts betray intent", p:"Four typologies means broad targets built for common cases. Thirteen means the standard expects sector-specific limits. Neither is wrong, but a target borrowed across typologies is not a target."},
+  {t:"Local authorities inherit, they do not invent", p:"City of London, Westminster and most other LPAs follow GLA and RICS rather than setting their own scope. What they add is optioneering and retrofit-first logic — process requirements, not new numbers."}
+];
+
+/* ------------------------------------------------------------------ render */
+const $ = id => document.getElementById(id);
+const TAGS = {limit:"Limit / target",report:"Report",separate:"Separate",partial:"Partial",none:"Not target",method:"Method input"};
+const GROUPS = {mandatory:"Planning",voluntary:"Voluntary",methodology:"Methodology",government:"Government client",proposal:"Emerging"};
+const KEYS = ["a15","b15","b6","b7","c14","d","b8","ffe","external"];
+
+const blob = f => [f.title,f.status,GROUPS[f.group],f.ricsEd,f.indicators,f.typologies,f.rsp,f.target,f.modules,f.elements,
+  ...Object.values(f.matrix).flat(),...f.chips].join(" ").toLowerCase();
+
+/* at a glance */
+$("glanceTable").innerHTML = `
+  <thead><tr>
+    <th><span class="dim">Dimension</span></th>
+    ${GLANCE_COLS.map(c => `<th><span class="fw-name">${c.name}</span><span class="fw-body">${c.body}</span></th>`).join("")}
+  </tr></thead>
+  <tbody>
+    ${GLANCE_ROWS.map(r => `<tr>
+      <td><span class="dim">${r.dim}</span></td>
+      ${r.cells.map(c => `<td class="val${c.out ? " out" : ""}"${c.varies ? ' style="color:var(--muted)"' : ""}>${c.v}</td>`).join("")}
+    </tr>`).join("")}
+  </tbody>`;
+
+let flags = false;
+$("flagBtn").addEventListener("click", () => {
+  flags = !flags;
+  document.body.classList.toggle("flags", flags);
+  $("flagBtn").classList.toggle("on", flags);
+  $("flagHint").innerHTML = flags ? "on &mdash; marked cells break from the pack" : "off &mdash; showing values only";
+});
+
+/* comparison */
+$("comparisonBody").innerHTML = frameworks.map(f => `
+  <tr data-group="${f.group}" data-text="${blob(f)}">
+    <td style="--catc:${f.cat}">
+      <div class="f-title">${f.title}</div>
+      <div class="chiprow"><span class="cat">${GROUPS[f.group]}</span></div>
+    </td>
+    <td><span class="status">${f.status}</span></td>
+    <td>${f.ricsEd}</td>
+    <td>${f.indicators}</td>
+    <td>${f.typologies}</td>
+    <td><b>${f.rsp}</b></td>
+    <td>${f.target}</td>
+    <td>${f.modules}</td>
+    <td>${f.elements}</td>
+  </tr>`).join("");
+
+/* matrix */
+$("matrixBody").innerHTML = frameworks.map(f => `
+  <tr data-group="${f.group}" data-text="${blob(f)}">
+    <td style="--catc:${f.cat}">
+      <div class="f-title">${f.title}</div>
+      <div class="chiprow"><span class="cat">${GROUPS[f.group]}</span></div>
+    </td>
+    ${KEYS.map(k => {
+      const [type, note] = f.matrix[k] || ["none","No"];
+      return `<td><span class="tag ${type}">${TAGS[type]}</span><span class="muted">${note}</span></td>`;
+    }).join("")}
+  </tr>`).join("");
+
+$("matrixLegend").innerHTML = Object.entries(TAGS)
+  .map(([k,v]) => `<div class="item"><span class="tag ${k}">${v}</span></div>`).join("");
+
+/* cards */
+$("cardsContainer").innerHTML = frameworks.map(f => `
+  <article class="card" data-group="${f.group}" data-text="${blob(f)}" style="--catc:${f.cat}">
+    <div class="chiprow"><span class="cat">${GROUPS[f.group]}</span><span class="status">${f.status}</span></div>
+    <h3>${f.title}</h3>
+    <p><b>Target:</b> ${f.target}</p>
+    <p><b>Modules:</b> ${f.modules}</p>
+    <p><b>Elements:</b> ${f.elements}</p>
+    <div class="facts">
+      <div class="fact"><span>RICS edition</span><b>${f.ricsEd}</b></div>
+      <div class="fact"><span>Indicators</span><b>${f.indicators}</b></div>
+      <div class="fact"><span>Typologies</span><b>${f.typologies}</b></div>
+      <div class="fact"><span>Study period</span><b>${f.rsp}</b></div>
+    </div>
+    <div class="chips">${f.chips.map(c => `<span class="chip">${c}</span>`).join("")}</div>
+  </article>`).join("");
+
+/* traps */
+$("notesContainer").innerHTML = TRAPS.map((t,i) => `
+  <article class="note">
+    <span class="n">${String(i + 1).padStart(2, "0")}</span>
+    <h3>${t.t}</h3>
+    <p>${t.p}</p>
+  </article>`).join("");
+
+/* ------------------------------------------------------------ interaction */
+let activeFilter = "all";
+const search = $("search");
+
+function apply() {
+  const q = search.value.trim().toLowerCase();
+  document.querySelectorAll("tbody tr[data-group], .card").forEach(el => {
+    const g = activeFilter === "all" || el.dataset.group === activeFilter;
+    const s = !q || el.dataset.text.includes(q);
+    el.classList.toggle("hidden", !(g && s));
+  });
+}
+
+$("tabs").addEventListener("click", e => {
+  const b = e.target.closest(".btn");
+  if (!b) return;
+  [...$("tabs").children].forEach(x => x.classList.remove("on"));
+  b.classList.add("on");
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  $(b.dataset.view).classList.add("active");
+});
+
+$("filters").addEventListener("click", e => {
+  const b = e.target.closest(".btn");
+  if (!b) return;
+  [...$("filters").children].forEach(x => x.classList.remove("on"));
+  b.classList.add("on");
+  activeFilter = b.dataset.filter;
+  apply();
+});
+
+search.addEventListener("input", apply);
+apply();
+</script>
+</body>
+</html>

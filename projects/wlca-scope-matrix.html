@@ -1,0 +1,93 @@
+---
+layout: page
+title: WLCA Scope Matrix
+permalink: /projects/wlca-scope-matrix
+---
+
+<p>Every framework on a UK project asks for a whole life carbon number, and almost none of them ask for the same
+one. They sit on different editions of the RICS methodology, count different environmental indicators, draw the
+element boundary in different places, and &mdash; least visibly and most damagingly &mdash; run over different
+study periods. A benchmark lifted from one and applied to another is not a comparison.</p>
+
+<p>This tool sets fifteen frameworks side by side. The opening view takes the five most often argued over on live
+projects &mdash; BREEAM NC v7, LETI/RIBA, UK NZCBS, GLA and other local planning authorities &mdash; across the six
+dimensions that decide whether two numbers can be compared at all. Switch on divergence marking to see where each
+one breaks from the pack. Behind that sit the fuller scope comparison, a module-by-module coverage table, cards for
+briefing notes, and the scope traps I keep running into.</p>
+
+<div class="wlca-embed">
+  <iframe src="{{ '/assets/wlca-scope-matrix/' | relative_url }}"
+          title="Comparison of UK whole life carbon frameworks by module scope, element scope and study period"></iframe>
+</div>
+
+<p><a href="{{ '/assets/wlca-scope-matrix/' | relative_url }}">Open the matrix on its own page ↗</a></p>
+
+<h3>Sources and caveats</h3>
+
+<p>The at-a-glance comparison follows a Buro Happold summary of BREEAM NC v7, LETI/RIBA (2021), UK NZCBS, GLA (2022)
+and other local planning authorities. Module definitions, element categories and reference study periods are from
+<em>Whole life carbon assessment for the built environment</em>, RICS professional standard, 2nd edition, which sets
+the reference study period at 60 years for domestic and non-domestic buildings, 120 years for infrastructure, and
+20 plus 60 years for standalone fit-out. The remaining framework entries carry over from my own working notes.</p>
+
+<p>Where a value is unverified or genuinely varies, it says so rather than guessing. BREEAM's 50-year period is as
+given in the source summary &mdash; worth checking against the current Mat 01 issue before quoting it. Divergence
+marking is my editorial judgement about which cell breaks from the pack on each row, not a quality ranking; two
+frameworks can differ for good reasons. Compare targets only after aligning module scope, element scope, building
+type, study period, sequestration treatment and floor area basis.</p>
+
+<style>
+.wlca-embed {
+  position: relative;
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  padding: 0 16px;
+  box-sizing: border-box;
+  margin-top: 1.8em;
+  margin-bottom: 1em;
+}
+
+.wlca-embed iframe {
+  display: block;
+  width: 100%;
+  height: 1500px;
+  border: 0;
+  overflow: hidden;
+}
+</style>
+
+<script>
+(function () {
+  var frame = document.querySelector('.wlca-embed iframe');
+  if (!frame) return;
+
+  function fit() {
+    try {
+      var doc = frame.contentDocument;
+      if (doc && doc.documentElement) {
+        frame.style.height = (doc.documentElement.scrollHeight + 8) + 'px';
+      }
+    } catch (e) {
+      /* cross-origin or not ready — keep the fallback height */
+    }
+  }
+
+  frame.addEventListener('load', fit);
+  window.addEventListener('resize', fit);
+
+  // the view tabs change the page height, so keep watching after load
+  var tries = 0;
+  var timer = setInterval(function () {
+    fit();
+    if (++tries > 16) clearInterval(timer);
+  }, 300);
+
+  try {
+    frame.addEventListener('load', function () {
+      var doc = frame.contentDocument;
+      if (doc) doc.addEventListener('click', function () { setTimeout(fit, 60); });
+    });
+  } catch (e) {}
+})();
+</script>
