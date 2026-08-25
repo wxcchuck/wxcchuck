@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>UK Whole Life Carbon Landscape</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root{
+  --paper:#E3DED3;
+  --surface:#EFEAE0;
+  --surface-2:#E8E1D4;
+  --ink:#2E2A22;
+  --ink-2:#4A4030;
+  --muted:#7A6E5C;
+  --line:rgba(46,42,34,.18);
+  --line-soft:rgba(46,42,34,.10);
+  --grid:rgba(46,42,34,.08);
+  --grid-strong:rgba(46,42,34,.16);
+  --on-accent:#F7F3EA;
+  --band:rgba(140,47,57,.07);
+  --band-edge:rgba(140,47,57,.35);
+  --band-ink:#8C2F39;
+  --today:#8C2F39;
+  --invert-bg:#2E2A22;
+  --invert-fg:#EFEAE0;
+  --shadow:none;
+  --shadow-sm:0 2px 6px rgba(46,42,34,.18);
+
+  --c-standards:#8C2F39;
+  --c-discipline:#8A5A12;
+  --c-targets:#2E5266;
+  --c-netzero:#6B4C7A;
+  --c-roadmap:#2F6B63;
+  --c-policy:#2F6A90;
+  --c-government:#4E6338;
+
+  --lane-w:216px;
+  --bar-h:26px;
+  --row-pitch:34px;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"IBM Plex Sans","Segoe UI",Helvetica,Arial,sans-serif;
+  font-size:15px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+
+.shell{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  padding:0;
+  max-width:none;
+  margin:0;
+}
+
+.stage{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:10px;
+  overflow:hidden;
+}
+
+/* ---------- header ---------- */
+header{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:24px 32px;
+  align-items:end;
+  padding:26px 28px 20px;
+  border-bottom:1px solid var(--line);
+}
+
+.eyebrow{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin:0 0 8px;
+}
+
+h1{
+  font-family:"Space Grotesk","Helvetica Neue",Arial,sans-serif;
+  font-weight:700;
+  font-size:clamp(26px,2.6vw,40px);
+  line-height:1.05;
+  letter-spacing:-.02em;
+  margin:0;
+  text-wrap:balance;
+}
+
+.subtitle{
+  margin:0;
+  color:var(--muted);
+  font-size:15px;
+  max-width:62ch;
+}
+
+.controls{display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+
+.search{
+  width:300px;max-width:100%;
+  font:inherit;font-size:14px;
+  color:var(--ink);
+  background:var(--surface-2);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:9px 12px;
+  outline:none;
+}
+.search::placeholder{color:var(--muted)}
+.search:focus-visible{border-color:var(--c-targets);box-shadow:0 0 0 3px color-mix(in srgb,var(--c-targets) 26%,transparent)}
+
+.filters{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+
+.filter{
+  font:inherit;font-size:12.5px;font-weight:500;
+  color:var(--ink-2);
+  background:var(--surface-2);
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:5px 11px;
+  cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;
+  transition:background .15s ease,color .15s ease,border-color .15s ease;
+}
+.filter .swatch{width:8px;height:8px;border-radius:2px;background:var(--sw,var(--muted))}
+.filter:hover{border-color:var(--muted)}
+.filter.active{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.filter:focus-visible{outline:2px solid var(--c-targets);outline-offset:2px}
+
+/* ---------- chart ---------- */
+.chart-scroll{overflow-x:auto;padding:0 0 4px}
+.chart{display:flex;min-width:1080px}
+
+.lane-col{
+  flex:0 0 var(--lane-w);
+  position:sticky;left:0;z-index:6;
+  background:var(--surface);
+  border-right:1px solid var(--line);
+}
+
+.track-col{flex:1 1 auto;position:relative;min-width:0;padding-right:40px}
+
+.lane-head{
+  height:38px;display:flex;align-items:flex-end;
+  padding:0 16px 8px;
+  border-bottom:1px solid var(--line);
+}
+.lane-head span{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+}
+
+.lane-tag{
+  display:flex;flex-direction:column;justify-content:center;gap:2px;
+  padding:0 16px 0 18px;
+  border-bottom:1px solid var(--line-soft);
+  position:relative;
+}
+.lane-tag::before{
+  content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;
+  border-radius:0 3px 3px 0;background:var(--accent);
+}
+.lane-tag b{
+  font-family:"Space Grotesk",Arial,sans-serif;font-weight:600;font-size:14px;
+  line-height:1.15;letter-spacing:-.005em;color:var(--ink);
+}
+.lane-tag small{font-size:11.5px;color:var(--muted);line-height:1.2}
+
+.axis-tag{height:52px;border-bottom:0}
+
+/* layers */
+.layer{position:absolute;top:0;bottom:0;left:0;right:40px;pointer-events:none}
+.gridline{position:absolute;top:0;bottom:0;width:1px;background:var(--grid)}
+.gridline.decade{background:var(--grid-strong)}
+
+.band{
+  position:absolute;top:0;bottom:0;
+  background:var(--band);
+  border-left:1px dashed var(--band-edge);
+}
+.band-label{
+  position:absolute;top:9px;left:10px;
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--band-ink);
+}
+
+.today{position:absolute;top:0;bottom:0;width:1px;background:var(--today);opacity:.65}
+.today-label{
+  position:absolute;top:9px;transform:translateX(-50%);
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:10.5px;color:var(--today);white-space:nowrap;
+}
+
+.track-head{height:38px;border-bottom:1px solid var(--line);position:relative;z-index:2}
+
+.lane{position:relative;z-index:2;border-bottom:1px solid var(--line-soft)}
+.lane.alt{background:color-mix(in srgb,var(--surface-2) 60%,transparent)}
+
+/* bars */
+.bar{
+  position:absolute;
+  height:var(--bar-h);
+  min-width:10px;
+  border:0;
+  border-radius:5px;
+  background:var(--accent);
+  color:var(--on-accent);
+  font:inherit;font-size:12.5px;font-weight:500;
+  text-align:left;
+  padding:0 10px;
+  display:flex;align-items:center;
+  cursor:pointer;
+  white-space:nowrap;
+  overflow:visible;
+  transition:transform .14s ease,box-shadow .14s ease,opacity .18s ease;
+}
+.bar .txt{overflow:hidden;text-overflow:ellipsis}
+.bar.ongoing{
+  background:linear-gradient(to right,var(--accent) 0,var(--accent) 88%,color-mix(in srgb,var(--accent) 30%,transparent) 100%);
+}
+.bar.superseded{
+  background:color-mix(in srgb,var(--accent) 15%,var(--surface));
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 45%,transparent);
+  color:var(--ink-2);
+}
+.bar.superseded::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+  border-radius:5px 0 0 5px;background:var(--accent);
+}
+.bar:hover,.bar.selected{transform:translateY(-1px);box-shadow:var(--shadow-sm),0 0 0 2px var(--accent)}
+.bar:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.bar.dim{opacity:.14;pointer-events:none}
+
+.bar.out .txt{position:absolute;color:var(--ink-2);font-weight:500}
+.bar.out.right .txt{left:calc(100% + 8px)}
+.bar.out.left .txt{right:calc(100% + 8px)}
+.bar.out{padding:0}
+.bar.out.superseded .txt{color:var(--muted)}
+
+.pin{
+  position:absolute;top:50%;width:9px;height:9px;
+  transform:translate(-50%,-50%) rotate(45deg);
+  background:var(--on-accent);
+  box-shadow:0 0 0 1.5px var(--accent);
+}
+.bar.superseded .pin{background:var(--accent);box-shadow:none}
+
+/* axis */
+.axis{height:52px;position:relative;z-index:2}
+.axis-line{position:absolute;top:0;left:0;right:0;height:1px;background:var(--line)}
+.tick{position:absolute;top:0;width:1px;height:9px;background:var(--muted)}
+.tick.major{height:14px;background:var(--ink)}
+.year{
+  position:absolute;top:18px;transform:translateX(-50%);
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:12px;font-weight:500;color:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+.year.major{color:var(--ink);font-weight:600}
+
+/* ---------- legend + insight ---------- */
+.legend{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;
+  padding:14px 28px;border-top:1px solid var(--line);
+  background:var(--surface-2);
+}
+.legend-item{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2)}
+.key{width:26px;height:12px;border-radius:3px;background:var(--accent)}
+.key.sup{background:color-mix(in srgb,var(--muted) 18%,var(--surface));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--muted) 50%,transparent)}
+.legend-note{font-size:12.5px;color:var(--muted);margin-left:auto}
+
+.insight{
+  display:flex;gap:14px;align-items:baseline;
+  padding:18px 28px;
+  background:var(--invert-bg);color:var(--invert-fg);
+}
+.insight b{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  opacity:.65;flex:0 0 auto;
+}
+.insight p{margin:0;font-family:"Space Grotesk",Arial,sans-serif;font-size:clamp(15px,1.3vw,19px);font-weight:500;line-height:1.35;max-width:90ch}
+
+/* ---------- panels ---------- */
+.panel{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+.card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:22px 24px;
+  box-shadow:var(--shadow);
+}
+.card h2{
+  font-family:"Space Grotesk",Arial,sans-serif;font-weight:600;
+  font-size:21px;line-height:1.2;letter-spacing:-.01em;margin:0 0 6px;text-wrap:balance;
+}
+.card p{color:var(--ink-2);margin:10px 0 0}
+.card ul{margin:12px 0 0;padding-left:18px;color:var(--ink-2)}
+.card li{margin:6px 0}
+.card li strong{color:var(--ink);font-family:"IBM Plex Mono",monospace;font-size:13px}
+
+.chip{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--accent);
+  background:color-mix(in srgb,var(--accent) 12%,transparent);
+  border-radius:999px;padding:4px 10px;
+}
+.meta-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.meta{background:var(--surface-2);border:1px solid var(--line-soft);border-radius:9px;padding:10px 12px}
+.meta span{
+  display:block;font-family:"IBM Plex Mono",monospace;
+  font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:3px;
+}
+.meta b{font-size:13.5px;font-weight:600;line-height:1.25;display:block}
+
+.hint{font-size:13px;color:var(--muted)}
+
+.c-standards{--accent:var(--c-standards)}
+.c-discipline{--accent:var(--c-discipline)}
+.c-targets{--accent:var(--c-targets)}
+.c-netzero{--accent:var(--c-netzero)}
+.c-roadmap{--accent:var(--c-roadmap)}
+.c-policy{--accent:var(--c-policy)}
+.c-government{--accent:var(--c-government)}
+
+@media (max-width:1340px){
+  header{grid-template-columns:1fr;align-items:start}
+  .controls{align-items:stretch}
+  .filters{justify-content:flex-start}
+  .search{width:100%}
+  .panel{grid-template-columns:1fr}
+  .legend-note{margin-left:0}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+
+@media print{
+  body{background:#fff}
+  .shell{padding:0;max-width:none}
+  .stage{box-shadow:none;border:0;border-radius:0}
+  .controls,.panel{display:none}
+  .chart-scroll{overflow:visible}
+}
+</style>
+</head>
+<body>
+<main class="shell">
+  <section class="stage">
+    <header>
+      <div>
+        <p class="eyebrow">UK built environment &middot; 2011&ndash;2026</p>
+        <p class="subtitle">Each bar runs from publication until the document was superseded, updated or withdrawn &mdash; so the chart shows what was actually in force at any point, not just when things were published.</p>
+      </div>
+      <div class="controls">
+        <input class="search" id="search" type="search" placeholder="Search document, body or scope&hellip;" aria-label="Search the timeline" />
+        <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
+      </div>
+    </header>
+
+    <div class="chart-scroll">
+      <div class="chart">
+        <div class="lane-col" id="laneCol">
+          <div class="lane-head"><span>Category</span></div>
+        </div>
+        <div class="track-col" id="trackCol">
+          <div class="layer" id="layer"></div>
+          <div class="track-head"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="legend" id="legend"></div>
+
+    <div class="insight">
+      <b>Read</b>
+      <p>The centre of gravity moves from calculation method, to discipline guidance, to planning policy and net zero definitions &mdash; and now toward management, disclosure and the evidence base for regulation.</p>
+    </div>
+  </section>
+
+  <section class="panel">
+    <article class="card" id="detail">
+      <p class="eyebrow">Selected document</p>
+      <h2>Pick a bar to inspect it</h2>
+      <p class="hint">Bars are grouped by the kind of document they are. Solid bars were current at the time; outlined bars have been superseded or updated by a later version. Use the filters to isolate a category, or search for a body such as &ldquo;CIBSE&rdquo;.</p>
+      <div class="meta-grid">
+        <div class="meta"><span>Window</span><b>2011&ndash;2026</b></div>
+        <div class="meta"><span>Documents</span><b id="count">&mdash;</b></div>
+        <div class="meta"><span>Context</span><b>UK</b></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <p class="eyebrow">Reading the chart</p>
+      <h2>From calculation to management</h2>
+      <p>The pattern is not simply &ldquo;more guidance&rdquo;. Method work consolidates into a single professional standard, discipline guidance fills the gaps that standard leaves open, and policy arrives from the planning system before it arrives nationally.</p>
+      <ul>
+        <li><strong>2011&ndash;2020</strong> &mdash; method and discipline guidance mature; assessment is voluntary and inconsistent.</li>
+        <li><strong>2021&ndash;2024</strong> &mdash; London planning policy, RICS 2nd edition and a pilot net zero standard set common rules.</li>
+        <li><strong>2024&ndash;2026</strong> &mdash; the transition period: overlapping versions in circulation while government builds the evidence base.</li>
+      </ul>
+    </article>
+  </section>
+</main>
+
+<script>
+const START = 2011, END = 2027, SPAN = END - START, TODAY = 2026.65;
+
+const LANES = [
+  {key:"standards",  name:"Standards & methods",   sub:"RICS / CEN"},
+  {key:"discipline", name:"Discipline guidance",   sub:"RIBA / IStructE / CIBSE / CWCT / UKGBC"},
+  {key:"targets",    name:"Targets",               sub:"LETI / RIBA"},
+  {key:"netzero",    name:"Net zero",              sub:"UKGBC / UKNZCBS"},
+  {key:"roadmap",    name:"Roadmaps & reports",    sub:"LETI / UKGBC"},
+  {key:"policy",     name:"Planning policy",       sub:"GLA"},
+  {key:"government", name:"Government & research", sub:"MHCLG / NISTA"}
+];
+
+const LABELS = {
+  standards:"Standards & methods", discipline:"Discipline guidance", targets:"Targets",
+  netzero:"Net zero", roadmap:"Roadmaps & reports", policy:"Planning policy",
+  government:"Government & research"
+};
+
+const ITEMS = [
+  // --- Standards & methods ---
+  {lane:"standards", row:0, s:2011.0,  e:2027, title:"EN 15978", issuer:"CEN / BSI", date:"2011",
+   scope:"Building-level life cycle assessment calculation method",
+   note:"The foundational building-level environmental performance method. It supplies the modular life cycle structure (A–D) that every UK whole life carbon method since has been built on."},
+  {lane:"standards", row:1, s:2017.85, e:2023.70, title:"RICS Whole Life Carbon Assessment (1st ed.)", issuer:"RICS", date:"Nov 2017",
+   scope:"First RICS professional statement on WLCA",
+   note:"Established a consistent UK approach to whole life carbon assessment for buildings and became the reference method for London planning submissions."},
+  {lane:"standards", row:1, s:2023.70, e:2027, title:"RICS WLCA 2nd edition (effective July 2024)", issuer:"RICS", date:"Sept 2023, effective July 2024",
+   scope:"Buildings, infrastructure, retrofit, fit-out and masterplans",
+   note:"The central technical methodology for WLCA in the UK. Broader scope than the 1st edition, with mandatory reporting requirements and much tighter rules on modules, scenarios and reference study periods."},
+
+  // --- Discipline guidance ---
+  {lane:"discipline", row:0, s:2017.10, e:2023.40, title:"Embodied Carbon: Developing a Client Brief", issuer:"UKGBC", date:"2017",
+   scope:"Client-side briefing for embodied carbon",
+   note:"Moved embodied carbon into project briefing and client decision-making rather than leaving it as a late-stage technical exercise."},
+  {lane:"discipline", row:0, s:2024.33, e:2027, title:"CIBSE TM65.3 Logistics", issuer:"CIBSE", date:"May 2024",
+   scope:"Embodied carbon of logistics and distribution building services",
+   note:"Sector-specific extension of the TM65 method for logistics buildings, where services loads and refrigeration dominate."},
+  {lane:"discipline", row:1, s:2017.75, e:2021.40, title:"Embodied & Whole Life Carbon Assessment for Architects", issuer:"RIBA", date:"2017",
+   scope:"Architect guidance for design-stage WLCA",
+   note:"Translated WLCA into architectural design-stage workflows and positioned carbon assessment as part of design judgement rather than compliance."},
+  {lane:"discipline", row:9, s:2024.20, e:2027, title:"Embodied Carbon: Scope 3 Measurement & Reporting", issuer:"UKGBC", date:"2024",
+   scope:"Linking project carbon to organisational reporting",
+   note:"Bridges project-level WLCA and corporate greenhouse gas accounting — the point at which developer and contractor reporting starts pulling on project assessments."},
+  {lane:"discipline", row:2, s:2019.90, e:2027, title:"RIBA Sustainable Outcomes Guide", issuer:"RIBA", date:"Dec 2019",
+   scope:"Embodied carbon within broader sustainability outcomes",
+   note:"Set embodied carbon alongside operational energy, water, wellbeing and resilience as measurable design outcomes across RIBA work stages."},
+  {lane:"discipline", row:3, s:2020.0,  e:2022.20, title:"IStructE — How to Calculate Embodied Carbon", issuer:"IStructE", date:"2020",
+   scope:"Structural embodied carbon calculation",
+   note:"The first widely adopted structural calculation guide, giving engineers a repeatable way to quantify embodied carbon in frames and substructures."},
+  {lane:"discipline", row:3, s:2022.20, e:2025.0,  title:"2nd edition (March 2022)", issuer:"IStructE", date:"March 2022",
+   scope:"Structural embodied carbon calculation",
+   note:"Expanded worked examples and data guidance, and aligned more closely with the RICS module structure."},
+  {lane:"discipline", row:3, s:2025.0,  e:2027, title:"3rd edition (Jan 2025)", issuer:"IStructE", date:"Jan 2025",
+   scope:"Structural embodied carbon calculation",
+   note:"Current structural guidance, realigned to the RICS 2nd edition and to emerging net zero standard requirements."},
+  {lane:"discipline", row:4, s:2021.0,  e:2027, title:"CIBSE TM65: Embodied Carbon in Building Services", issuer:"CIBSE", date:"Jan 2021",
+   scope:"MEP embodied carbon where EPD data is missing",
+   note:"Closed one of the largest gaps in WLCA by providing a method to estimate embodied carbon of building services equipment in the absence of product-specific EPDs."},
+  {lane:"discipline", row:5, s:2021.92, e:2027, title:"CIBSE TM65.1 Residential heating", issuer:"CIBSE", date:"Dec 2021",
+   scope:"Heat pumps and residential heating equipment",
+   note:"Applies the TM65 method to residential heating, which matters as electrification shifts carbon from operation into equipment."},
+  {lane:"discipline", row:6, s:2022.67, e:2027, title:"CWCT: Embodied carbon of façades", issuer:"CWCT", date:"Sept 2022",
+   scope:"Façade and cladding embodied carbon",
+   note:"Guidance for a package that is both carbon-intensive and poorly covered by generic datasets, including how to handle replacement cycles."},
+  {lane:"discipline", row:7, s:2023.50, e:2027, title:"CIBSE TM65.2 Lighting", issuer:"CIBSE", date:"July 2023",
+   scope:"Embodied carbon of lighting products",
+   note:"Extends the TM65 approach to luminaires and controls, where short replacement cycles push carbon into modules B4–B5."},
+  {lane:"discipline", row:8, s:2023.60, e:2027, title:"Embodied Carbon Modelling & Reporting", issuer:"UKGBC", date:"2023",
+   scope:"Consistency and QA for assessment reports",
+   note:"Targets the reproducibility problem: two assessors modelling the same building should not produce wildly different answers."},
+
+  // --- Targets ---
+  {lane:"targets", row:0, s:2019.60, e:2021.33, title:"RIBA 2030 Climate Challenge", issuer:"RIBA", date:"2019",
+   scope:"Voluntary performance targets for practices",
+   note:"Gave practices numeric operational and embodied carbon targets to design against, ahead of any regulatory requirement."},
+  {lane:"targets", row:0, s:2021.33, e:2027, title:"LETI / RIBA Carbon Alignment", issuer:"LETI & RIBA", date:"May 2021",
+   scope:"Aligned target metrics and definitions",
+   note:"Reconciled the two most-used voluntary target sets so projects were no longer chasing incompatible numbers. An update is expected alongside the net zero standard."},
+  {lane:"targets", row:1, s:2020.0,  e:2021.33, title:"LETI Embodied Carbon Primer", issuer:"LETI", date:"2020",
+   scope:"Accessible embodied carbon targets and guidance",
+   note:"Made embodied carbon targets legible to design teams and clients, and did much to popularise the kgCO₂e/m² framing."},
+
+  // --- Net zero ---
+  {lane:"netzero", row:0, s:2019.25, e:2024.67, title:"Net Zero Carbon Buildings: A Framework Definition", issuer:"UKGBC", date:"Apr 2019",
+   scope:"First common UK definition of a net zero building",
+   note:"The reference definition for most UK net zero claims for five years, until the pilot standard replaced it with a verifiable, limit-based approach."},
+  {lane:"netzero", row:1, s:2024.67, e:2027, title:"UK Net Zero Carbon Buildings Standard (Pilot)", issuer:"UKNZCBS", date:"Sept 2024",
+   scope:"Verifiable limits for net zero aligned buildings",
+   note:"Moves the industry from bespoke net zero claims to a single evidence framework with sector-specific embodied and operational limits. Version 1 is expected to follow the pilot."},
+
+  // --- Roadmaps & reports ---
+  {lane:"roadmap", row:0, s:2020.05, e:2027, title:"Climate Emergency Design Guide", issuer:"LETI", date:"Jan 2020",
+   scope:"Net zero design guidance for buildings",
+   note:"An influential industry guide that made whole-life thinking and net zero design targets accessible to ordinary project teams."},
+  {lane:"roadmap", row:1, s:2021.85, e:2025.30, title:"Net Zero Whole Life Carbon Roadmap", issuer:"UKGBC", date:"Nov 2021",
+   scope:"Sector roadmap for the UK built environment",
+   note:"Set out sector-wide trajectories and policy asks across operational and embodied carbon, and framed much of the lobbying that followed."},
+  {lane:"roadmap", row:2, s:2025.30, e:2027, title:"Roadmap Progress Report", issuer:"UKGBC", date:"2025",
+   scope:"Progress update against the 2021 roadmap",
+   note:"Tracks delivery against the roadmap and flags embodied carbon as the area furthest off trajectory."},
+  {lane:"roadmap", row:3, s:2025.50, e:2027, title:"Embodied Carbon Summit Evidence Report", issuer:"UKGBC", date:"2025",
+   scope:"Cross-industry evidence and policy signals",
+   note:"Consolidates industry evidence in support of mandatory embodied carbon measurement and reporting."},
+  {lane:"roadmap", row:4, s:2026.10, e:2027, title:"Whole Life Carbon Framework", issuer:"UKGBC", date:"2026",
+   scope:"Updated decision-making framework",
+   note:"Updates the industry framework for whole life carbon decisions and sits alongside the net zero standard rather than duplicating it."},
+
+  // --- Planning policy ---
+  {lane:"policy", row:0, s:2020.50, e:2022.20, title:"GLA WLC Assessment guidance (draft)", issuer:"GLA", date:"2020 draft",
+   scope:"Draft London Plan supporting guidance",
+   note:"Draft guidance issued while the London Plan was being adopted, setting the expectation of WLCA for referable schemes."},
+  {lane:"policy", row:0, s:2022.20, e:2027, title:"GLA Whole Life-Cycle Carbon Assessments Guidance", issuer:"Greater London Authority", date:"March 2022",
+   scope:"London planning requirement for referable applications",
+   note:"The clearest planning-led WLCA requirement in the UK: referable schemes must submit assessments at pre- and post-construction stage. An update aligning with RICS 2nd edition is expected."},
+  {lane:"policy", row:1, s:2020.50, e:2022.20, title:"Circular Economy Statements (draft)", issuer:"GLA", date:"2020 draft",
+   scope:"Draft circular economy guidance",
+   note:"Draft companion guidance requiring circular economy statements alongside carbon assessments."},
+  {lane:"policy", row:1, s:2022.20, e:2027, title:"GLA Circular Economy Statements Guidance", issuer:"Greater London Authority", date:"March 2022",
+   scope:"Material retention, reuse and end-of-life planning",
+   note:"Pairs with the WLCA requirement: retention and reuse decisions have to be evidenced, which is where most of the module A savings actually come from."},
+
+  // --- Government & research ---
+  {lane:"government", row:0, s:2025.20, e:2027, title:"Impacts of Measuring & Reducing Embodied Carbon", issuer:"MHCLG / AECOM", date:"2025",
+   scope:"Government evidence base for future regulation",
+   note:"Government-commissioned study on the practical, technical and economic implications of regulating embodied carbon in new buildings — the groundwork for a Part Z-style requirement."},
+  {lane:"government", row:1, s:2026.20, e:2027, title:"Whole Life Carbon Management Handbook", issuer:"NISTA / UK Government", date:"2026",
+   scope:"Managing carbon through project delivery",
+   note:"Shifts the emphasis from producing an assessment to managing carbon through governance, procurement and delivery decisions on public projects."}
+];
+
+const pct = v => ((Math.max(START, Math.min(END, v)) - START) / SPAN) * 100;
+
+/* ---------- build ---------- */
+const laneCol = document.getElementById("laneCol");
+const trackCol = document.getElementById("trackCol");
+const layer = document.getElementById("layer");
+const detail = document.getElementById("detail");
+
+// background layers
+const band = document.createElement("div");
+band.className = "band";
+band.style.left = pct(2024) + "%";
+band.style.right = "0";
+band.innerHTML = '<span class="band-label">Transition period</span>';
+layer.appendChild(band);
+
+for (let y = START; y < END; y++) {
+  const g = document.createElement("div");
+  g.className = "gridline" + (y % 5 === 0 ? " decade" : "");
+  g.style.left = pct(y) + "%";
+  layer.appendChild(g);
+}
+
+const todayLine = document.createElement("div");
+todayLine.className = "today";
+todayLine.style.left = pct(TODAY) + "%";
+layer.appendChild(todayLine);
+
+const todayLab = document.createElement("span");
+todayLab.className = "today-label";
+todayLab.style.left = pct(TODAY) + "%";
+todayLab.textContent = "Today";
+layer.appendChild(todayLab);
+
+const bars = [];
+
+LANES.forEach((lane, laneIndex) => {
+  const rows = Math.max(...ITEMS.filter(i => i.lane === lane.key).map(i => i.row)) + 1;
+  const h = rows * 34 + 12;
+
+  const tag = document.createElement("div");
+  tag.className = "lane-tag c-" + lane.key;
+  tag.style.height = h + "px";
+  tag.innerHTML = `<b>${lane.name}</b><small>${lane.sub}</small>`;
+  laneCol.appendChild(tag);
+
+  const track = document.createElement("div");
+  track.className = "lane c-" + lane.key + (laneIndex % 2 ? " alt" : "");
+  track.style.height = h + "px";
+
+  ITEMS.filter(i => i.lane === lane.key).forEach(item => {
+    const bar = document.createElement("button");
+    bar.type = "button";
+    bar.className = "bar" + (item.e >= END ? " ongoing" : " superseded");
+    bar.style.left = pct(item.s) + "%";
+    bar.style.width = (pct(item.e) - pct(item.s)) + "%";
+    bar.style.top = (10 + item.row * 34) + "px";
+    bar.innerHTML = `<span class="txt">${item.title}</span>`;
+    bar.title = `${item.title} — ${item.issuer}, ${item.date}`;
+    bar.addEventListener("click", () => select(item, bar));
+    track.appendChild(bar);
+    bars.push({ el: bar, item });
+  });
+
+  trackCol.appendChild(track);
+});
+
+// axis
+const axisTag = document.createElement("div");
+axisTag.className = "lane-tag axis-tag";
+axisTag.style.height = "52px";
+laneCol.appendChild(axisTag);
+
+const axis = document.createElement("div");
+axis.className = "axis";
+axis.innerHTML = '<div class="axis-line"></div>';
+for (let y = START; y < END; y++) {
+  const major = y % 5 === 0;
+  const t = document.createElement("div");
+  t.className = "tick" + (major ? " major" : "");
+  t.style.left = pct(y) + "%";
+  axis.appendChild(t);
+  const l = document.createElement("div");
+  l.className = "year" + (major ? " major" : "");
+  l.style.left = pct(y) + "%";
+  if (y === START) { l.style.transform = "none"; l.style.marginLeft = "-2px"; }
+  l.textContent = y;
+  axis.appendChild(l);
+}
+trackCol.appendChild(axis);
+
+document.getElementById("count").textContent = ITEMS.length;
+
+// filters + legend
+const filterBar = document.getElementById("filters");
+const legend = document.getElementById("legend");
+
+const allBtn = document.createElement("button");
+allBtn.className = "filter active";
+allBtn.dataset.filter = "all";
+allBtn.textContent = "All";
+filterBar.appendChild(allBtn);
+
+LANES.forEach(lane => {
+  const b = document.createElement("button");
+  b.className = "filter";
+  b.dataset.filter = lane.key;
+  b.innerHTML = `<span class="swatch" style="--sw:var(--c-${lane.key})"></span>${lane.name}`;
+  filterBar.appendChild(b);
+
+  const li = document.createElement("div");
+  li.className = "legend-item c-" + lane.key;
+  li.innerHTML = `<span class="key"></span>${lane.name}`;
+  legend.appendChild(li);
+});
+
+const supKey = document.createElement("div");
+supKey.className = "legend-item";
+supKey.innerHTML = '<span class="key sup"></span>Superseded or updated';
+legend.appendChild(supKey);
+
+const note = document.createElement("div");
+note.className = "legend-note";
+note.textContent = "Bar length = period the document was the current version";
+legend.appendChild(note);
+
+/* ---------- interaction ---------- */
+let activeFilter = "all";
+const search = document.getElementById("search");
+
+function apply() {
+  const q = search.value.toLowerCase().trim();
+  bars.forEach(({ el, item }) => {
+    const catOk = activeFilter === "all" || item.lane === activeFilter;
+    const blob = `${item.title} ${item.issuer} ${item.date} ${item.scope} ${item.note} ${LABELS[item.lane]}`.toLowerCase();
+    el.classList.toggle("dim", !(catOk && (!q || blob.includes(q))));
+  });
+}
+
+filterBar.addEventListener("click", e => {
+  const btn = e.target.closest(".filter");
+  if (!btn) return;
+  [...filterBar.children].forEach(f => f.classList.remove("active"));
+  btn.classList.add("active");
+  activeFilter = btn.dataset.filter;
+  apply();
+});
+
+search.addEventListener("input", apply);
+
+function select(item, el) {
+  bars.forEach(b => b.el.classList.toggle("selected", b.el === el));
+  detail.className = "card c-" + item.lane;
+  detail.innerHTML = `
+    <p class="eyebrow">Selected document</p>
+    <h2>${item.title}</h2>
+    <span class="chip">${LABELS[item.lane]}</span>
+    <p>${item.note}</p>
+    <div class="meta-grid">
+      <div class="meta"><span>Published</span><b>${item.date}</b></div>
+      <div class="meta"><span>Issuing body</span><b>${item.issuer}</b></div>
+      <div class="meta"><span>Status</span><b>${item.e >= END ? "Current" : "Superseded / updated"}</b></div>
+    </div>
+    <p class="hint" style="margin-top:14px">${item.scope}</p>
+  `;
+}
+
+/* label fitting: keep labels inside where they fit, otherwise put them in
+   whichever adjacent gap on the same row is actually empty */
+function fitLabels() {
+  const trackW = trackCol.clientWidth - 40;
+  const yr = trackW / SPAN;
+
+  bars.forEach(({ el, item }) => {
+    el.classList.remove("out", "left", "right");
+    const txt = el.querySelector(".txt");
+    const needed = txt.scrollWidth + 22;
+    if (needed <= el.offsetWidth) return;
+
+    const row = ITEMS.filter(i => i.lane === item.lane && i.row === item.row);
+    const prevEnd = row.filter(i => i.e <= item.s).reduce((m, i) => Math.max(m, i.e), START);
+    const nextStart = row.filter(i => i.s >= item.e).reduce((m, i) => Math.min(m, i.s), END);
+    const gapLeft = (item.s - prevEnd) * yr;
+    const gapRight = (nextStart - item.e) * yr;
+
+    if (gapRight >= needed) el.classList.add("out", "right");
+    else if (gapLeft >= needed) el.classList.add("out", "left");
+  });
+}
+
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitLabels);
+window.addEventListener("resize", fitLabels);
+fitLabels();
+</script>
+</body>
+</html>

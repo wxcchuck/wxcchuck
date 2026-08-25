@@ -1,0 +1,80 @@
+---
+layout: page
+title: Whole life carbon policy timeline
+permalink: /projects/wlca-timeline
+---
+
+<p>An interactive map of how whole life carbon standards, guidance and policy have accumulated in the UK
+between 2011 and 2026. It grew out of trying to answer a question that comes up on almost every project:
+<em>which version of which document applied when?</em></p>
+
+<p>Most timelines of this landscape mark publication dates. This one draws each document as a bar running
+from publication until it was superseded, updated or withdrawn — so you can read across any year and see
+what was actually in force, and where versions overlap. Documents are grouped into seven lanes: standards
+and methods, discipline guidance, targets, net zero, roadmaps and reports, planning policy, and government
+research. Click any bar for detail; filter by category or search by issuing body.</p>
+
+<div class="wlca-embed">
+  <iframe src="{{ '/assets/wlca-timeline/' | relative_url }}"
+          title="UK whole life carbon policy and guidance timeline, 2011 to 2026"></iframe>
+</div>
+
+<p><a href="{{ '/assets/wlca-timeline/' | relative_url }}">Open the timeline on its own page ↗</a></p>
+
+<p class="wlca-note">Publication months are approximate for a handful of undated items, and the transition
+period shaded from 2024 reflects overlapping versions still in circulation rather than any formal
+designation. Corrections welcome.</p>
+
+<style>
+.wlca-embed {
+  position: relative;
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  padding: 0 16px;
+  box-sizing: border-box;
+  margin-top: 1.8em;
+  margin-bottom: 1em;
+}
+
+.wlca-embed iframe {
+  display: block;
+  width: 100%;
+  height: 1750px;
+  border: 0;
+  overflow: hidden;
+}
+
+.wlca-note {
+  font-size: 14px;
+  color: #7A6E5C;
+}
+</style>
+
+<script>
+(function () {
+  var frame = document.querySelector('.wlca-embed iframe');
+  if (!frame) return;
+
+  function fit() {
+    try {
+      var doc = frame.contentDocument;
+      if (doc && doc.documentElement) {
+        frame.style.height = (doc.documentElement.scrollHeight + 8) + 'px';
+      }
+    } catch (e) {
+      /* cross-origin or not ready — keep the fallback height */
+    }
+  }
+
+  frame.addEventListener('load', fit);
+  window.addEventListener('resize', fit);
+
+  // the frame may already have loaded before this ran, so poll briefly too
+  var tries = 0;
+  var timer = setInterval(function () {
+    fit();
+    if (++tries > 16) clearInterval(timer);
+  }, 300);
+})();
+</script>
