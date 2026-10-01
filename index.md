@@ -5,7 +5,7 @@ layout: home
 
 # Hi, I'm Xuecheng.
 
-## environmental analyst (PISEP), carbon accountant (TACA), architect (ARB)
+## Environmental Practitioner (PISEP, REnvP), Whole Life Carbon Assessor (CIBSE), Carbon Accountant (TACA), Architect (ARB)
 
 <ul class="tag-list">
   <li>sustainability</li>
