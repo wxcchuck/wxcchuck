@@ -86,10 +86,6 @@ a:hover {
   gap: 72px 56px;
 }
 
-@media screen and (max-width: 600px) {
-  .photo-grid { gap: 44px; }
-}
-
 .photo-grid figure { margin: 0; }
 
 .photo-grid img {
@@ -109,6 +105,11 @@ a:hover {
 }
 
 .photo-grid figcaption { margin-top: 12px; }
+
+@media screen and (max-width: 600px) {
+  .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
+  .photo-grid figcaption { font-size: 11px; line-height: 1.4; margin-top: 6px; }
+}
 
 .lightbox {
   border: 0;
