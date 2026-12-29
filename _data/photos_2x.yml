@@ -1,0 +1,446 @@
+# 2X iPhone Photos: newest first. To add one, put a 1600px copy in assets/photos-2x/full,
+# a 750px-wide copy in assets/photos-2x/thumb (both without metadata) and add an entry here.
+- file: IMG_8617.jpg
+  place: "Pinzolo"
+  month: "December 2026"
+  alt: "Chairlift against snow-covered peaks"
+  width: 600
+  height: 800
+- file: IMG_8582.jpg
+  place: "Madonna di Campiglio"
+  month: "December 2026"
+  alt: "Low cloud filling the valley beyond larch trees"
+  width: 600
+  height: 800
+- file: IMG_8577.jpg
+  place: "Pinzolo"
+  month: "December 2026"
+  alt: "Golden evening light in a mountain valley"
+  width: 600
+  height: 800
+- file: IMG_8574.jpg
+  place: "Pinzolo"
+  month: "December 2026"
+  alt: "Clouds over layered mountain valleys"
+  width: 600
+  height: 800
+- file: IMG_8535.jpg
+  place: "Madonna di Campiglio"
+  month: "December 2026"
+  alt: "Lenticular cloud above the ski slopes"
+  width: 600
+  height: 800
+- file: IMG_8513.jpg
+  place: "Madonna di Campiglio"
+  month: "December 2026"
+  alt: "Skiers below a rocky ridge"
+  width: 600
+  height: 800
+- file: IMG_8511.jpg
+  place: "Madonna di Campiglio"
+  month: "December 2026"
+  alt: "Skiers spread across a slope under deep blue sky"
+  width: 600
+  height: 800
+- file: IMG_8333.jpg
+  place: "London"
+  month: "November 2026"
+  alt: "Two stags locking antlers with the city skyline behind"
+  width: 600
+  height: 800
+- file: IMG_7979.jpg
+  place: "London"
+  month: "September 2026"
+  alt: "Cyclist on a terraced street under an orange sky"
+  width: 600
+  height: 800
+- file: IMG_7790.jpg
+  place: "Lanzarote"
+  month: "September 2026"
+  alt: "Black beach and red rocks on the coast"
+  width: 600
+  height: 800
+- file: IMG_7730.jpg
+  place: "Lanzarote"
+  month: "September 2026"
+  alt: "Hazy coastline seen across the water"
+  width: 600
+  height: 800
+- file: IMG_7644.jpg
+  place: "Lanzarote"
+  month: "September 2026"
+  alt: "Road winding through red and ochre volcanic hills"
+  width: 600
+  height: 800
+- file: IMG_7606.jpg
+  place: "Lanzarote"
+  month: "September 2026"
+  alt: "A plane above a seafront building at dusk"
+  width: 600
+  height: 800
+- file: IMG_7541.jpg
+  place: "Lanzarote"
+  month: "September 2026"
+  alt: "Vines in hollows on black volcanic ground"
+  width: 600
+  height: 800
+- file: IMG_6970.jpg
+  place: "London"
+  month: "May 2026"
+  alt: "Crows on dry grass under a storm sky"
+  width: 600
+  height: 800
+- file: IMG_6698.jpg
+  place: "Suzhou"
+  month: "February 2026"
+  alt: "Sunset over a crowded old street"
+  width: 600
+  height: 800
+- file: IMG_6631.jpg
+  place: "Suzhou"
+  month: "February 2026"
+  alt: "Walkers by a lake with the Gate of the Orient in haze"
+  width: 600
+  height: 800
+- file: IMG_6547.jpg
+  place: "Suzhou"
+  month: "February 2026"
+  alt: "Canal town with a stone bridge and pagoda"
+  width: 600
+  height: 800
+- file: IMG_6484.jpg
+  place: "Chengdu"
+  month: "February 2026"
+  alt: "Looking up at curved, stacked timber-lined balconies"
+  width: 600
+  height: 800
+- file: IMG_6440.jpg
+  place: "Chengdu"
+  month: "February 2026"
+  alt: "Giant panda sitting with its back to the camera"
+  width: 600
+  height: 800
+- file: IMG_6391.jpg
+  place: "Chengdu"
+  month: "February 2026"
+  alt: "People walking up a long elevated ramp"
+  width: 600
+  height: 800
+- file: IMG_5839.jpg
+  place: "Poznań"
+  month: "December 2025"
+  alt: "Cathedral spires beyond an empty road at dusk"
+  width: 600
+  height: 800
+- file: IMG_5673.jpg
+  place: "Pinzolo"
+  month: "December 2025"
+  alt: "Snowy slope above a deep valley"
+  width: 600
+  height: 800
+- file: IMG_5634.jpg
+  place: "Val di Non"
+  month: "December 2025"
+  alt: "Shaft of sunlight across a frosted valley"
+  width: 600
+  height: 800
+- file: IMG_5537.jpg
+  place: "London"
+  month: "November 2025"
+  alt: "Star-shaped Christmas lights over a shopping street"
+  width: 600
+  height: 800
+- file: IMG_5304.jpg
+  place: "London"
+  month: "September 2025"
+  alt: "A dog on a sunlit lawn under a grey sky"
+  width: 600
+  height: 800
+- file: IMG_4006.jpg
+  place: "New York"
+  month: "July 2025"
+  alt: "Brooklyn Bridge and the Lower Manhattan skyline"
+  width: 600
+  height: 800
+- file: IMG_3728.jpg
+  place: "Bilbao"
+  month: "May 2025"
+  alt: "Looking up through a lattice of steel"
+  width: 600
+  height: 800
+- file: IMG_3528.jpg
+  place: "Bilbao"
+  month: "May 2025"
+  alt: "People on a hillside looking over the city"
+  width: 600
+  height: 800
+- file: IMG_3126.jpg
+  place: "London"
+  month: "February 2025"
+  alt: "Dog walkers on a green beside new towers under construction"
+  width: 600
+  height: 800
+- file: IMG_2953.jpg
+  place: "Beihai"
+  month: "January 2025"
+  alt: "Crowd on a rocky outcrop in grey sea"
+  width: 600
+  height: 800
+- file: IMG_2751.jpg
+  place: "Beihai"
+  month: "January 2025"
+  alt: "Green algae and small peaks on a mudflat"
+  width: 600
+  height: 800
+- file: IMG_2727.jpg
+  place: "Beihai"
+  month: "January 2025"
+  alt: "Crowded old street with shop signs and red flags"
+  width: 600
+  height: 800
+- file: IMG_2374.jpg
+  place: "London"
+  month: "November 2024"
+  alt: "St Paul's Cathedral from a busy street"
+  width: 600
+  height: 800
+- file: IMG_1988.jpg
+  place: "Epping Forest"
+  month: "August 2024"
+  alt: "Slender green trunks in woodland"
+  width: 600
+  height: 800
+- file: IMG_1726.jpg
+  place: "Slapy"
+  month: "July 2024"
+  alt: "Lake and jetty framed by branches"
+  width: 600
+  height: 800
+- file: IMG_1600.jpg
+  place: "Kraków"
+  month: "May 2024"
+  alt: "Row of pastel townhouses and a blue bridge"
+  width: 600
+  height: 800
+- file: IMG_1595.jpg
+  place: "Kraków"
+  month: "May 2024"
+  alt: "White balloon above rooftops and a rock face"
+  width: 600
+  height: 800
+- file: IMG_1451.jpg
+  place: "Warsaw"
+  month: "May 2024"
+  alt: "Curving road through summer trees"
+  width: 600
+  height: 800
+- file: IMG_1429.jpg
+  place: "Warsaw"
+  month: "May 2024"
+  alt: "Fountain in front of an arcade flying the Polish flag"
+  width: 600
+  height: 800
+- file: IMG_1348.jpg
+  place: "London"
+  month: "May 2024"
+  alt: "Meadow of clover in front of a castellated house"
+  width: 600
+  height: 800
+- file: IMG_1268.jpg
+  place: "London"
+  month: "May 2024"
+  alt: "Street crossing with towers in the distance"
+  width: 600
+  height: 800
+- file: IMG_1129.jpg
+  place: "Marbella"
+  month: "April 2024"
+  alt: "Whitewashed lane with bougainvillea and mountains behind"
+  width: 600
+  height: 800
+- file: IMG_1084.jpg
+  place: "Marbella"
+  month: "March 2024"
+  alt: "Thatched parasols on a windy beach"
+  width: 600
+  height: 800
+- file: IMG_1009.jpg
+  place: "Rome"
+  month: "March 2024"
+  alt: "Rainbow and two birds against heavy clouds"
+  width: 600
+  height: 800
+- file: IMG_0846.jpg
+  place: "Vatican City"
+  month: "March 2024"
+  alt: "Rows of chairs facing the obelisk in St Peter's Square"
+  width: 600
+  height: 800
+- file: IMG_0488.jpg
+  place: "Wuzhishan"
+  month: "February 2024"
+  alt: "Weathered house beside a sloping jungle road"
+  width: 600
+  height: 800
+- file: IMG_0136.jpg
+  place: "Ho Chi Minh City"
+  month: "November 2023"
+  alt: "Scooters beneath a tall tree canopy"
+  width: 600
+  height: 800
+- file: IMG_0116.jpg
+  place: "Ho Chi Minh City"
+  month: "November 2023"
+  alt: "Street lined with narrow buildings and scooters"
+  width: 600
+  height: 800
+- file: IMG_0115.jpg
+  place: "Ho Chi Minh City"
+  month: "November 2023"
+  alt: "Cyclo riders passing a red-brick cathedral"
+  width: 600
+  height: 800
+- file: IMG_0041.jpg
+  place: "Ho Chi Minh City"
+  month: "November 2023"
+  alt: "Cat sculptures among lilies in a park"
+  width: 600
+  height: 800
+- file: IMG_9850.jpg
+  place: "Phu Quoc"
+  month: "November 2023"
+  alt: "Palms reflected in a pool under a rippled sky"
+  width: 600
+  height: 800
+- file: IMG_9777.jpg
+  place: "Ha Long Bay"
+  month: "November 2023"
+  alt: "Limestone karst covered in greenery"
+  width: 600
+  height: 800
+- file: IMG_9657.jpg
+  place: "Ha Long Bay"
+  month: "November 2023"
+  alt: "Boat approaching a rock arch"
+  width: 600
+  height: 800
+- file: IMG_9623.jpg
+  place: "Ha Long Bay"
+  month: "November 2023"
+  alt: "Rowing boat beneath a wooded limestone cliff"
+  width: 600
+  height: 800
+- file: IMG_9555.jpg
+  place: "Hanoi"
+  month: "November 2023"
+  alt: "Quiet lakeside park with tall trees"
+  width: 600
+  height: 800
+- file: IMG_9217.jpg
+  place: "Stockholm"
+  month: "September 2023"
+  alt: "Street of coloured apartment blocks and a tall tower"
+  width: 600
+  height: 800
+- file: IMG_8941.jpg
+  place: "London"
+  month: "July 2023"
+  alt: "Wildflowers and tall grasses"
+  width: 600
+  height: 800
+- file: IMG_8882.jpg
+  place: "Herne Bay"
+  month: "July 2023"
+  alt: "People sitting on a shingle beach"
+  width: 600
+  height: 800
+- file: IMG_8492.jpg
+  place: "Shanghai"
+  month: "June 2023"
+  alt: "Colonnaded building behind clipped shrubs"
+  width: 600
+  height: 800
+- file: IMG_8370.jpg
+  place: "Suzhou"
+  month: "May 2023"
+  alt: "Farmhouse beyond a field of ripening wheat"
+  width: 600
+  height: 800
+- file: IMG_7675.jpg
+  place: "Cambridge"
+  month: "December 2022"
+  alt: "Frosted purple flowers in a misty garden"
+  width: 600
+  height: 800
+- file: IMG_7279.jpg
+  place: "Edinburgh"
+  month: "September 2022"
+  alt: "Stone buildings beside a shallow river"
+  width: 600
+  height: 800
+- file: IMG_7053.jpg
+  place: "Durness"
+  month: "September 2022"
+  alt: "Grassy headland and rocky shore"
+  width: 600
+  height: 800
+- file: IMG_6138.jpg
+  place: "London"
+  month: "May 2022"
+  alt: "Modernist housing blocks and stepped courtyard"
+  width: 600
+  height: 800
+- file: IMG_5907.jpg
+  place: "London"
+  month: "May 2022"
+  alt: "Palm fronds against a Victorian glasshouse"
+  width: 600
+  height: 800
+- file: IMG_4216.jpg
+  place: "London"
+  month: "June 2021"
+  alt: "A person resting on the grass among tall trees"
+  width: 600
+  height: 800
+- file: IMG_4093.jpg
+  place: "Dover"
+  month: "June 2021"
+  alt: "White cliffs curving along the coast"
+  width: 600
+  height: 800
+- file: IMG_4092.jpg
+  place: "Dover"
+  month: "June 2021"
+  alt: "People on a clifftop above turquoise sea"
+  width: 600
+  height: 800
+- file: IMG_2296.jpg
+  place: "Hastings"
+  month: "July 2020"
+  alt: "Friends sitting on a grassy slope above the sea"
+  width: 600
+  height: 800
+- file: IMG_0133.jpg
+  place: "Suzhou"
+  month: "December 2019"
+  alt: "Racks of coats under red sale banners"
+  width: 600
+  height: 450
+- file: IMG_9910.jpg
+  place: "Shanghai"
+  month: "December 2019"
+  alt: "Office towers on a hazy day"
+  width: 600
+  height: 800
+- file: IMG_7006.jpg
+  place: "Beijing"
+  month: "August 2019"
+  alt: "Willows trailing over a lakeside balustrade"
+  width: 600
+  height: 800
+- file: IMG_0365.jpg
+  place: "Dali"
+  month: "August 2018"
+  alt: "Calligraphy painted on a whitewashed wall"
+  width: 600
+  height: 800

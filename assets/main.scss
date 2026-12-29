@@ -77,3 +77,67 @@ a:hover {
   background: #D6C7AE;
   color: #5C3A1E;
 }
+
+.photo-grid {
+  list-style: none;
+  margin: 40px 0 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 72px 56px;
+}
+
+@media screen and (max-width: 600px) {
+  .photo-grid { gap: 44px; }
+}
+
+.photo-grid figure { margin: 0; }
+
+.photo-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.photo-grid figcaption,
+.lightbox p,
+.lightbox button {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+}
+
+.photo-grid figcaption { margin-top: 12px; }
+
+.lightbox {
+  border: 0;
+  border-radius: 6px;
+  padding: 12px;
+  background: #E3DED3;
+  color: #2E2A22;
+  text-align: center;
+  max-width: 95vw;
+  max-height: 95vh;
+}
+
+.lightbox::backdrop { background: rgba(30, 27, 22, 0.88); }
+
+.lightbox img {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  max-height: calc(95vh - 110px);
+}
+
+.lightbox p { margin: 8px 0; }
+
+.lightbox button {
+  background: #D6C7AE;
+  color: #5C3A1E;
+  border: 0;
+  border-radius: 4px;
+  padding: 6px 12px;
+  margin: 0 4px;
+  cursor: pointer;
+}

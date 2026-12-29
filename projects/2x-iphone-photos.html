@@ -1,0 +1,63 @@
+---
+layout: page
+title: 2X iPhone Photos
+permalink: /projects/2x-iphone-photos
+description: The ordinary and extraordinary, the strange and the familiar, taken on an iPhone.
+---
+<p>The ordinary and extraordinary, the strange and the familiar, taken on an iPhone.</p>
+
+<ul class="photo-grid">
+{%- for photo in site.data.photos_2x %}
+  <li>
+    <figure>
+      <a href="{{ '/assets/photos-2x/full/' | append: photo.file | relative_url }}" data-caption="{{ photo.place }} · {{ photo.month }}">
+        <img src="{{ '/assets/photos-2x/thumb/' | append: photo.file | relative_url }}" alt="{{ photo.alt | escape }}" width="{{ photo.width }}" height="{{ photo.height }}" loading="lazy">
+      </a>
+      <figcaption>{{ photo.place }} · {{ photo.month }}</figcaption>
+    </figure>
+  </li>
+{%- endfor %}
+</ul>
+
+<dialog class="lightbox" aria-label="Photo viewer">
+  <img src="data:," alt="">
+  <p></p>
+  <div>
+    <button type="button" data-step="-1">&larr; Previous</button>
+    <button type="button" data-close>Close</button>
+    <button type="button" data-step="1">Next &rarr;</button>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  var box = document.querySelector('.lightbox');
+  if (!box.showModal) return; // older browsers follow the plain image link
+  var links = Array.prototype.slice.call(document.querySelectorAll('.photo-grid a'));
+  var img = box.querySelector('img'), caption = box.querySelector('p'), current = 0;
+
+  function show(i) {
+    current = (i + links.length) % links.length;
+    img.src = links[current].href;
+    img.alt = links[current].querySelector('img').alt;
+    caption.textContent = links[current].dataset.caption;
+  }
+
+  links.forEach(function (link, i) {
+    link.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      show(i);
+      box.showModal();
+    });
+  });
+  box.addEventListener('click', function (e) {
+    if (e.target === box || e.target.hasAttribute('data-close')) box.close();
+    else if (e.target.dataset.step) show(current + Number(e.target.dataset.step));
+  });
+  box.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') show(current - 1);
+    if (e.key === 'ArrowRight') show(current + 1);
+  });
+})();
+</script>
