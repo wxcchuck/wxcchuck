@@ -151,3 +151,69 @@ a:hover {
   margin: 0 4px;
   cursor: pointer;
 }
+
+/* Projects page */
+.project-cards {
+  list-style: none;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* --column, --row and --height are set at random on each visit by the Projects page */
+.project-card {
+  container-type: inline-size;
+  grid-column: var(--column, span 6);
+  grid-row: var(--row, auto);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  min-height: var(--height, 280px);
+  padding: 22px 24px 24px;
+  border: 1px solid #6E4128;
+  border-radius: 4px;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.project-card:first-child { grid-column: var(--column, 1 / -1); }
+
+.post-content .project-card h2 {
+  font-size: 32px;
+  font-size: clamp(28px, 9.5cqi, 64px); /* the name grows with its card */
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.project-card a, .project-card a:visited { color: inherit; }
+.project-card h2 a:hover { text-decoration: none; }
+.project-card h2 a::after { content: ""; position: absolute; inset: 0; } /* whole card is the link */
+.project-card h2 a:focus-visible { outline: none; }
+.project-card h2 a:focus-visible::after { outline: 3px solid #6E4128; outline-offset: 3px; }
+
+.project-card p { margin: 0; font-size: 15px; line-height: 1.5; }
+
+.project-card-foot {
+  display: grid;
+  gap: 16px 44px;
+  align-items: end;
+}
+
+@container (min-width: 480px) {
+  .project-card-foot { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.project-notes { list-style: none; margin: 0; font-size: 15px; }
+.project-notes a { position: relative; text-decoration: underline; text-underline-offset: 3px; }
+
+@media (hover: hover) {
+  .project-card:hover, .project-card:hover h2 { background-color: #6E4128; color: #F3EDE2; }
+}
+
+@media screen and (max-width: 600px) {
+  .project-cards { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .project-card, .project-card:first-child { grid-column: 1; grid-row: auto; min-height: var(--height, 220px); padding: 18px 20px 20px; }
+}
