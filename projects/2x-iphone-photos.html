@@ -31,6 +31,12 @@ description: The ordinary and extraordinary, the strange and the familiar, taken
 
 <script>
 (function () {
+  // Shift each photo to a new random spot within its grid cell on every visit
+  document.querySelectorAll('.photo-grid li').forEach(function (cell) {
+    cell.style.setProperty('--dx', Math.random().toFixed(3));
+    cell.style.setProperty('--dy', Math.random().toFixed(3));
+  });
+
   var box = document.querySelector('.lightbox');
   if (!box.showModal) return; // older browsers follow the plain image link
   var links = Array.prototype.slice.call(document.querySelectorAll('.photo-grid a'));

@@ -83,10 +83,19 @@ a:hover {
   margin: 40px 0 24px;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 72px 56px;
+  gap: 32px 32px;
+  --room: 28%;  /* sideways space a photo can drift within its cell */
+  --drift: 112px; /* up-and-down space, same total for every cell so rows stay level */
 }
 
-.photo-grid figure { margin: 0; }
+/* --dx and --dy (0 to 1) are set at random on each visit by the gallery page;
+   without JavaScript every photo sits centred in its cell. */
+.photo-grid figure {
+  width: calc(100% - var(--room));
+  margin: 0 0 0 calc(var(--dx, 0.5) * var(--room));
+  padding-top: calc(var(--dy, 0.5) * var(--drift));
+  padding-bottom: calc((1 - var(--dy, 0.5)) * var(--drift));
+}
 
 .photo-grid img {
   display: block;
@@ -107,7 +116,7 @@ a:hover {
 .photo-grid figcaption { margin-top: 12px; }
 
 @media screen and (max-width: 600px) {
-  .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
+  .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 8px; --room: 22%; --drift: 56px; }
   .photo-grid figcaption { font-size: 11px; line-height: 1.4; margin-top: 6px; }
 }
 
