@@ -19,3 +19,14 @@ layout: default
 
   <a class="u-url" href="{{ page.url | relative_url }}" hidden></a>
 </article>
+
+<script>
+  // Tapping a graphic in a post opens it at full size, so it can be zoomed on a phone
+  document.querySelectorAll('.post-content img').forEach(function (img) {
+    if (img.closest('a')) return;
+    var link = document.createElement('a');
+    link.href = img.src;
+    img.replaceWith(link);
+    link.appendChild(img);
+  });
+</script>
